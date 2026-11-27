@@ -37,23 +37,14 @@
   </script>
 
   <style>
-    /* Glassmorphism Navigation & Subtle Data Grid Background */
+    /* Glassmorphism Navigation */
     .glass-card {
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
     }
-    .grid-bg {
-      background-size: 32px 32px;
-      background-image: linear-gradient(to right, rgba(148, 163, 184, 0.08) 1px, transparent 1px),
-                        linear-gradient(to bottom, rgba(148, 163, 184, 0.08) 1px, transparent 1px);
-    }
-    .dark .grid-bg {
-      background-image: linear-gradient(to right, rgba(148, 163, 184, 0.05) 1px, transparent 1px),
-                        linear-gradient(to bottom, rgba(148, 163, 184, 0.05) 1px, transparent 1px);
-    }
   </style>
 </head>
-<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-300 grid-bg antialiased">
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-300 antialiased">
 
   <!-- ==========================================
        1. STICKY NAVIGATION BAR
@@ -81,8 +72,8 @@
           <button id="theme-toggle" aria-label="Toggle Dark Mode" class="p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-900 transition">
             <i id="theme-icon" class="fa-solid fa-moon text-slate-600 dark:text-amber-400"></i>
           </button>
-          <a href="#contact" class="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-medium transition shadow-sm">
-            Hire Me
+          <a href="https://wa.me/8801788438647" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-medium transition shadow-sm">
+            <i class="fa-brands fa-whatsapp"></i> Hire Me
           </a>
           <button id="mobile-menu-btn" aria-label="Open Mobile Menu" class="md:hidden p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-900 transition">
             <i class="fa-solid fa-bars text-slate-700 dark:text-slate-200"></i>
@@ -123,17 +114,17 @@
             Data Analyst specializing in <strong>Excel, MySQL, Power BI, and Python</strong>. I build automated ETL workflows, relational data models, and executive dashboards that uncover actionable revenue and operational insights.
           </p>
 
-          <div class="flex flex-wrap items-center gap-4">
-            <a href="#projects" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-medium transition shadow-lg shadow-brand-600/20">
+          <div class="flex flex-wrap items-center gap-3">
+            <a href="#projects" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-medium transition shadow-lg shadow-brand-600/20">
               <i class="fa-solid fa-folder-open"></i> View Projects
             </a>
-            <a href="https://www.linkedin.com/in/rahat04/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 hover:border-brand-500 dark:hover:border-brand-500 font-medium transition">
+            <a href="https://www.linkedin.com/in/rahat04/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 hover:border-[#0A66C2] font-medium transition">
               <i class="fa-brands fa-linkedin text-[#0A66C2] text-lg"></i> LinkedIn
             </a>
-            <a href="https://github.com/rahathossain04" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 hover:border-slate-500 dark:hover:border-slate-500 font-medium transition">
+            <a href="https://github.com/rahathossain04" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 hover:border-slate-500 font-medium transition">
               <i class="fa-brands fa-github text-lg"></i> GitHub
             </a>
-            <a href="https://wa.me/8801788438647" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl border border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 hover:bg-emerald-500/20 font-medium transition">
+            <a href="https://wa.me/8801788438647" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl border border-emerald-500/40 bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 hover:bg-emerald-500 hover:text-white font-medium transition">
               <i class="fa-brands fa-whatsapp text-lg"></i> WhatsApp
             </a>
           </div>
@@ -158,9 +149,14 @@
                   <p class="font-bold text-slate-900 dark:text-white text-sm">Rahat Hossain</p>
                   <p class="text-xs font-mono text-slate-500 dark:text-slate-400">Data Analyst • Dhaka, BD</p>
                 </div>
-                <a href="https://www.linkedin.com/in/rahat04/" target="_blank" rel="noopener noreferrer" aria-label="Rahat Hossain LinkedIn" class="w-9 h-9 rounded-xl bg-[#0A66C2]/10 text-[#0A66C2] hover:bg-[#0A66C2] hover:text-white flex items-center justify-center transition">
-                  <i class="fa-brands fa-linkedin-in"></i>
-                </a>
+                <div class="flex items-center gap-2">
+                  <a href="https://github.com/rahathossain04" target="_blank" rel="noopener noreferrer" aria-label="Rahat Hossain GitHub" class="w-8 h-8 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-900 hover:text-white dark:hover:bg-white dark:hover:text-slate-900 flex items-center justify-center transition">
+                    <i class="fa-brands fa-github text-sm"></i>
+                  </a>
+                  <a href="https://www.linkedin.com/in/rahat04/" target="_blank" rel="noopener noreferrer" aria-label="Rahat Hossain LinkedIn" class="w-8 h-8 rounded-lg bg-[#0A66C2]/10 text-[#0A66C2] hover:bg-[#0A66C2] hover:text-white flex items-center justify-center transition">
+                    <i class="fa-brands fa-linkedin-in text-sm"></i>
+                  </a>
+                </div>
               </div>
             </div>
           </div>
@@ -170,7 +166,7 @@
       <!-- Quick Impact Metrics -->
       <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-16">
         <div class="p-5 rounded-2xl bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 shadow-sm">
-          <div class="text-2xl sm:text-3xl font-bold font-mono text-brand-600 dark:text-brand-500">6+</div>
+          <div class="text-2xl sm:text-3xl font-bold font-mono text-brand-600 dark:text-brand-500">4+</div>
           <div class="text-sm text-slate-600 dark:text-slate-400 mt-1">End-to-End Case Studies</div>
         </div>
         <div class="p-5 rounded-2xl bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 shadow-sm">
@@ -199,7 +195,7 @@
           <h2 class="text-sm font-mono uppercase tracking-wider text-brand-600 dark:text-brand-400 font-semibold mb-2">About Me</h2>
           <h3 class="text-2xl sm:text-3xl font-bold mb-4">Bridging the gap between complex datasets and clear strategy.</h3>
           <p class="text-slate-600 dark:text-slate-400 leading-relaxed mb-4">
-            I am a detail-oriented Data Analyst based in Dhaka, Bangladesh, with hands-on training in structured data workflows—from raw data extraction and cleaning to star-schema data modeling, statistical analysis, and interactive dashboard storytelling.
+            I am a detail-oriented Data Analyst and B.Sc. in Mathematics student based in Dhaka, Bangladesh, with hands-on training in structured data workflows—from raw data extraction and cleaning to star-schema data modeling, statistical analysis, and interactive dashboard storytelling.
           </p>
           <p class="text-slate-600 dark:text-slate-400 leading-relaxed mb-6">
             Whether optimizing queries in MySQL using CTEs and Window Functions, building automated Power Query pipelines in Excel, or designing dynamic DAX measures in Power BI, my goal is to ensure every metric answers a real business question.
@@ -296,7 +292,7 @@
           </ul>
         </div>
 
-        <!-- Skill Card 4: Python, Stats & AI -->
+        <!-- Skill Card 4: Python, Stats & ML -->
         <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-purple-500/50 transition shadow-sm">
           <div class="w-11 h-11 rounded-xl bg-purple-500/10 text-purple-600 dark:text-purple-400 flex items-center justify-center text-xl mb-4">
             <i class="fa-brands fa-python"></i>
@@ -320,36 +316,105 @@
   <section id="education" class="py-16 border-t border-slate-200/70 dark:border-slate-800/70">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="mb-8">
-        <h2 class="text-sm font-mono uppercase tracking-wider text-brand-600 dark:text-brand-400 font-semibold mb-2">Training & Credentials</h2>
+        <h2 class="text-sm font-mono uppercase tracking-wider text-brand-600 dark:text-brand-400 font-semibold mb-2">Training & Academic Background</h2>
         <h3 class="text-2xl sm:text-3xl font-bold">Education & Specialization</h3>
       </div>
 
-      <div class="p-6 sm:p-8 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-6">
-        <div class="flex items-start gap-4">
-          <div class="w-12 h-12 rounded-xl bg-brand-600/10 text-brand-600 dark:text-brand-400 flex items-center justify-center text-xl shrink-0 mt-1">
-            <i class="fa-solid fa-graduation-cap"></i>
+      <div class="space-y-5">
+        <!-- 1. Diploma in ICT (Data Analytics) -->
+        <div class="p-6 sm:p-8 rounded-2xl bg-white dark:bg-slate-900 border border-brand-500/30 dark:border-brand-500/30 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <div class="flex items-start gap-4">
+            <div class="w-12 h-12 rounded-xl bg-brand-600/10 text-brand-600 dark:text-brand-400 flex items-center justify-center text-xl shrink-0 mt-1">
+              <i class="fa-solid fa-laptop-code"></i>
+            </div>
+            <div>
+              <div class="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-lg text-xs font-mono bg-brand-500/10 text-brand-600 dark:text-brand-400 mb-2">
+                6-Month Intensive Program (600 Working Sessions)
+              </div>
+              <h4 class="text-xl font-bold">Diploma in ICT (Data Analytics)</h4>
+              <p class="text-slate-600 dark:text-slate-300 font-medium mt-1">National Institute of Youth Development (NIYD)</p>
+              <p class="text-sm text-slate-500 dark:text-slate-400 mt-0.5">Ministry of Youth & Sports • Savar, Dhaka-1341</p>
+              <div class="flex flex-wrap gap-2 mt-4 text-xs font-mono text-slate-600 dark:text-slate-400">
+                <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800">ICT-102: Excel Analytics</span>
+                <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800">ICT-103: DBMS & MySQL</span>
+                <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800">ICT-104: Power BI</span>
+                <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800">ICT-201: Python, NumPy & Pandas</span>
+                <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800">ICT-202: Statistics</span>
+                <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800">ICT-203: ML & AI Automation</span>
+              </div>
+            </div>
           </div>
-          <div>
-            <div class="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-lg text-xs font-mono bg-brand-500/10 text-brand-600 dark:text-brand-400 mb-2">
-              6-Month Intensive Program (600 Working Sessions)
-            </div>
-            <h4 class="text-xl font-bold">Diploma in ICT (Data Analytics)</h4>
-            <p class="text-slate-600 dark:text-slate-300 font-medium mt-1">National Institute of Youth Development (NIYD)</p>
-            <p class="text-sm text-slate-500 dark:text-slate-400 mt-0.5">Ministry of Youth & Sports • Savar, Dhaka-1341</p>
-            <div class="flex flex-wrap gap-2 mt-4 text-xs font-mono text-slate-600 dark:text-slate-400">
-              <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800">ICT-102: Excel Analytics</span>
-              <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800">ICT-103: DBMS & MySQL</span>
-              <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800">ICT-104: Power BI</span>
-              <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800">ICT-201: Python, NumPy & Pandas</span>
-              <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800">ICT-202: Statistics</span>
-              <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800">ICT-203: ML & AI Automation</span>
-            </div>
+          <div class="md:text-right shrink-0">
+            <span class="inline-block px-4 py-2 rounded-xl bg-brand-500/10 text-brand-600 dark:text-brand-400 font-mono text-xs font-semibold">
+              Sep 2026 – Mar 2027
+            </span>
           </div>
         </div>
-        <div class="md:text-right shrink-0">
-          <span class="inline-block px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 font-mono text-xs font-semibold text-slate-700 dark:text-slate-300">
-            Sep 2026 – Mar 2027
-          </span>
+
+        <!-- 2. Academic Degrees Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <!-- B.Sc. in Mathematics -->
+          <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col justify-between gap-4">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <div class="w-10 h-10 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center text-lg">
+                  <i class="fa-solid fa-graduation-cap"></i>
+                </div>
+                <span class="px-3 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 font-mono text-xs font-semibold text-slate-700 dark:text-slate-300">
+                  2025 – 2029
+                </span>
+              </div>
+              <h4 class="text-lg font-bold">B.Sc. in Mathematics</h4>
+              <p class="text-sm text-slate-600 dark:text-slate-300 font-medium mt-1">Savar Government University College</p>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Savar, Dhaka</p>
+            </div>
+            <div class="pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs font-mono">
+              <span class="text-slate-500 dark:text-slate-400">Result</span>
+              <span class="px-2.5 py-1 rounded-md bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 font-semibold">CGPA: 2.78</span>
+            </div>
+          </div>
+
+          <!-- HSC - Science -->
+          <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col justify-between gap-4">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <div class="w-10 h-10 rounded-xl bg-blue-500/10 text-blue-600 dark:text-blue-400 flex items-center justify-center text-lg">
+                  <i class="fa-solid fa-building-columns"></i>
+                </div>
+                <span class="px-3 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 font-mono text-xs font-semibold text-slate-700 dark:text-slate-300">
+                  2024
+                </span>
+              </div>
+              <h4 class="text-lg font-bold">Higher Secondary Certificate (HSC)</h4>
+              <p class="text-sm text-slate-600 dark:text-slate-300 font-medium mt-1">Singair Government College</p>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Science Group • Singair, Manikganj</p>
+            </div>
+            <div class="pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs font-mono">
+              <span class="text-slate-500 dark:text-slate-400">Result</span>
+              <span class="px-2.5 py-1 rounded-md bg-blue-500/10 text-blue-700 dark:text-blue-400 font-semibold">GPA: 3.83</span>
+            </div>
+          </div>
+
+          <!-- SSC - Science -->
+          <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col justify-between gap-4">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <div class="w-10 h-10 rounded-xl bg-purple-500/10 text-purple-600 dark:text-purple-400 flex items-center justify-center text-lg">
+                  <i class="fa-solid fa-school"></i>
+                </div>
+                <span class="px-3 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 font-mono text-xs font-semibold text-slate-700 dark:text-slate-300">
+                  2022
+                </span>
+              </div>
+              <h4 class="text-lg font-bold">Secondary School Certificate (SSC)</h4>
+              <p class="text-sm text-slate-600 dark:text-slate-300 font-medium mt-1">Majir Uddin High School</p>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Science Group • Singair, Manikganj</p>
+            </div>
+            <div class="pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs font-mono">
+              <span class="text-slate-500 dark:text-slate-400">Result</span>
+              <span class="px-2.5 py-1 rounded-md bg-purple-500/10 text-purple-700 dark:text-purple-400 font-semibold">GPA: 4.06</span>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -376,7 +441,7 @@
       </div>
 
       <!-- Projects Grid -->
-      <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-6">
         <!-- Injected dynamically via JS -->
       </div>
     </div>
@@ -389,14 +454,14 @@
     <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
       <h2 class="text-sm font-mono uppercase tracking-wider text-brand-600 dark:text-brand-400 font-semibold mb-2">Get In Touch</h2>
       <h3 class="text-3xl font-bold mb-4">Looking for a Data Analyst?</h3>
-      <p class="text-slate-600 dark:text-slate-400 mb-8 max-w-xl mx-auto">
-        Whether you have an open role, a freelance analytics project, or want to discuss a dataset, feel free to connect with me directly.
+      <p class="text-slate-600 dark:text-slate-400 mb-10 max-w-xl mx-auto">
+        Whether you have an open role, a freelance analytics project, or want to discuss a dataset, reach out directly via WhatsApp, Gmail, LinkedIn, or GitHub.
       </p>
 
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-10 text-left">
-        <!-- Gmail Card (Click to Copy + Direct Mailto) -->
-        <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-brand-500 transition flex items-center justify-between gap-3">
-          <a href="mailto:rahathossain0409@gmail.com" class="flex items-center gap-3.5 min-w-0">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-left">
+        <!-- Gmail Card -->
+        <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-rose-500/60 transition flex items-center justify-between gap-3">
+          <a href="mailto:rahathossain0409@gmail.com" class="flex items-center gap-3 min-w-0">
             <div class="w-10 h-10 rounded-xl bg-rose-500/10 text-rose-600 dark:text-rose-400 flex items-center justify-center shrink-0">
               <i class="fa-solid fa-envelope"></i>
             </div>
@@ -405,44 +470,44 @@
                 <span>Gmail</span>
                 <span id="copy-status" class="text-[10px] font-mono text-emerald-500 hidden">(Copied!)</span>
               </div>
-              <div id="email-text" class="text-sm font-medium truncate">rahathossain0409@gmail.com</div>
+              <div id="email-text" class="text-xs font-medium truncate">rahathossain0409@gmail.com</div>
             </div>
           </a>
           <button onclick="copyEmail()" title="Copy Email" aria-label="Copy Email Address" class="p-2 rounded-lg text-slate-400 hover:text-brand-600 hover:bg-slate-100 dark:hover:bg-slate-800 transition shrink-0">
-            <i class="fa-regular fa-copy"></i>
+            <i id="copy-icon" class="fa-regular fa-copy"></i>
           </button>
         </div>
 
         <!-- WhatsApp Card -->
-        <a href="https://wa.me/8801788438647" target="_blank" rel="noopener noreferrer" class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-emerald-500 transition flex items-center gap-3.5">
-          <div class="w-10 h-10 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0 text-lg">
-            <i class="fa-brands fa-whatsapp"></i>
+        <a href="https://wa.me/8801788438647" target="_blank" rel="noopener noreferrer" class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-emerald-500 transition flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
+            <i class="fa-brands fa-whatsapp text-lg"></i>
           </div>
           <div class="min-w-0">
             <div class="text-xs text-slate-500">WhatsApp</div>
-            <div class="text-sm font-medium truncate">+880 1788-438647</div>
+            <div class="text-xs font-medium truncate">+880 1788-438647</div>
           </div>
         </a>
 
         <!-- LinkedIn Card -->
-        <a href="https://www.linkedin.com/in/rahat04/" target="_blank" rel="noopener noreferrer" class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-[#0A66C2] transition flex items-center gap-3.5">
+        <a href="https://www.linkedin.com/in/rahat04/" target="_blank" rel="noopener noreferrer" class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-[#0A66C2] transition flex items-center gap-3">
           <div class="w-10 h-10 rounded-xl bg-[#0A66C2]/10 text-[#0A66C2] flex items-center justify-center shrink-0">
             <i class="fa-brands fa-linkedin-in"></i>
           </div>
           <div class="min-w-0">
             <div class="text-xs text-slate-500">LinkedIn</div>
-            <div class="text-sm font-medium truncate">linkedin.com/in/rahat04</div>
+            <div class="text-xs font-medium truncate">linkedin.com/in/rahat04</div>
           </div>
         </a>
 
         <!-- GitHub Card -->
-        <a href="https://github.com/rahathossain04" target="_blank" rel="noopener noreferrer" class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-slate-500 transition flex items-center gap-3.5">
+        <a href="https://github.com/rahathossain04" target="_blank" rel="noopener noreferrer" class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-slate-500 transition flex items-center gap-3">
           <div class="w-10 h-10 rounded-xl bg-slate-500/10 text-slate-700 dark:text-slate-300 flex items-center justify-center shrink-0">
-            <i class="fa-brands fa-github"></i>
+            <i class="fa-brands fa-github text-lg"></i>
           </div>
           <div class="min-w-0">
             <div class="text-xs text-slate-500">GitHub</div>
-            <div class="text-sm font-medium truncate">github.com/rahathossain04</div>
+            <div class="text-xs font-medium truncate">github.com/rahathossain04</div>
           </div>
         </a>
       </div>
@@ -454,12 +519,12 @@
   =========================================== -->
   <footer class="py-8 border-t border-slate-200 dark:border-slate-800 text-center text-sm text-slate-500">
     <div class="max-w-6xl mx-auto px-4 flex flex-col sm:flex-row justify-between items-center gap-4">
-      <p>© 2026 Rahat Hossain. Built with clean HTML, Tailwind CSS & JavaScript.</p>
+      <p>© 2026 Rahat Hossain. All rights reserved.</p>
       <div class="flex gap-5 text-base">
         <a href="https://www.linkedin.com/in/rahat04/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="hover:text-[#0A66C2] transition"><i class="fa-brands fa-linkedin"></i></a>
         <a href="https://github.com/rahathossain04" target="_blank" rel="noopener noreferrer" aria-label="GitHub" class="hover:text-brand-600 transition"><i class="fa-brands fa-github"></i></a>
         <a href="https://wa.me/8801788438647" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" class="hover:text-emerald-500 transition"><i class="fa-brands fa-whatsapp"></i></a>
-        <a href="mailto:rahathossain0409@gmail.com" aria-label="Email" class="hover:text-rose-500 transition"><i class="fa-solid fa-envelope"></i></a>
+        <a href="mailto:rahathossain0409@gmail.com" aria-label="Gmail" class="hover:text-rose-500 transition"><i class="fa-solid fa-envelope"></i></a>
       </div>
     </div>
   </footer>
@@ -492,7 +557,7 @@
         approach: "Cleaned and merged multi-source CSV/Excel files in Power Query, modeled a Star Schema with a dedicated Date table, and built advanced DAX measures (CALCULATE, SAMEPERIODLASTYEAR, Field Parameters).",
         impact: "Delivered an interactive Power BI report with drill-through pages and What-If parameters, eliminating manual weekly Excel reporting.",
         githubUrl: "https://github.com/rahathossain04",
-        liveUrl: "https://app.powerbi.com"
+        liveUrl: "https://github.com/rahathossain04"
       },
       {
         id: 2,
@@ -504,7 +569,7 @@
         approach: "Wrote complex MySQL analytical queries combining INNER/LEFT JOINs, CASE categorization, multi-level CTEs, and Window Functions (ROW_NUMBER, RANK, LAG, Moving Averages), then connected SQL Views directly to Power BI.",
         impact: "Identified seasonal drop-offs and top-performing product categories, enabling targeted retention campaigns.",
         githubUrl: "https://github.com/rahathossain04",
-        liveUrl: "https://app.powerbi.com"
+        liveUrl: "https://github.com/rahathossain04"
       },
       {
         id: 3,
@@ -548,8 +613,8 @@
                 ${project.metric}
               </span>
               <div class="flex gap-2.5 text-slate-400">
-                <a href="${project.githubUrl}" target="_blank" rel="noopener noreferrer" title="Source Code" class="hover:text-brand-600 transition"><i class="fa-brands fa-github text-lg"></i></a>
-                <a href="${project.liveUrl}" target="_blank" rel="noopener noreferrer" title="Live Dashboard" class="hover:text-brand-600 transition"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                <a href="${project.githubUrl}" target="_blank" rel="noopener noreferrer" title="GitHub Repository" class="hover:text-brand-600 transition"><i class="fa-brands fa-github text-lg"></i></a>
+                <a href="${project.liveUrl}" target="_blank" rel="noopener noreferrer" title="View Project" class="hover:text-brand-600 transition"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
               </div>
             </div>
 
@@ -617,10 +682,10 @@
         </div>
         <div class="flex flex-wrap gap-3 mt-8 pt-5 border-t border-slate-200 dark:border-slate-800">
           <a href="${p.githubUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-sm font-medium">
-            <i class="fa-brands fa-github"></i> View Code on GitHub
+            <i class="fa-brands fa-github"></i> View on GitHub
           </a>
-          <a href="${p.liveUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 text-sm font-medium">
-            <i class="fa-solid fa-chart-simple"></i> Live Dashboard
+          <a href="https://wa.me/8801788438647" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 text-sm font-medium">
+            <i class="fa-brands fa-whatsapp text-emerald-500"></i> Ask About This Project
           </a>
         </div>
       `;
@@ -643,7 +708,32 @@
       if (e.key === 'Escape' && !modal.classList.contains('hidden')) closeModal();
     });
 
-    // 5. Dark / Light Mode Toggle
+    // 5. Copy Email Helper (Using execCommand for iFrame compatibility)
+    window.copyEmail = function() {
+      const emailText = document.getElementById('email-text').textContent;
+      const tempInput = document.createElement('input');
+      tempInput.value = emailText;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand('copy');
+        const icon = document.getElementById('copy-icon');
+        const status = document.getElementById('copy-status');
+        icon.classList.replace('fa-regular', 'fa-solid');
+        icon.classList.replace('fa-copy', 'fa-check');
+        icon.classList.add('text-emerald-500');
+        status.classList.remove('hidden');
+        setTimeout(() => {
+          icon.classList.replace('fa-solid', 'fa-regular');
+          icon.classList.replace('fa-check', 'fa-copy');
+          icon.classList.remove('text-emerald-500');
+          status.classList.add('hidden');
+        }, 2000);
+      } catch (err) {}
+      document.body.removeChild(tempInput);
+    };
+
+    // 6. Dark / Light Mode Toggle
     const themeToggle = document.getElementById('theme-toggle');
     const themeIcon = document.getElementById('theme-icon');
     const htmlEl = document.documentElement;
@@ -661,7 +751,7 @@
       themeIcon.classList.toggle('fa-sun', isDark);
     });
 
-    // 6. Mobile Navigation Toggle
+    // 7. Mobile Navigation Toggle
     const mobileMenuBtn = document.getElementById('mobile-menu-btn');
     const mobileMenu = document.getElementById('mobile-menu');
     mobileMenuBtn.addEventListener('click', () => {
@@ -671,23 +761,7 @@
       link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
     });
 
-    // 7. Copy Email Helper (Using execCommand for iFrame compatibility)
-    window.copyEmail = function() {
-      const emailText = document.getElementById('email-text').textContent;
-      const tempInput = document.createElement('input');
-      tempInput.value = emailText;
-      document.body.appendChild(tempInput);
-      tempInput.select();
-      try {
-        document.execCommand('copy');
-        const status = document.getElementById('copy-status');
-        status.classList.remove('hidden');
-        setTimeout(() => status.classList.add('hidden'), 2000);
-      } catch (err) {}
-      document.body.removeChild(tempInput);
-    };
-
-    // Initialize Projects Grid
+    // Initial render
     renderProjects();
   </script>
 </body>
