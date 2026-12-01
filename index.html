@@ -48,7 +48,6 @@
     .nav-item.active i {
       color: #2563EB;
     }
-    /* Custom subtle scrollbar */
     ::-webkit-scrollbar {
       width: 6px;
       height: 6px;
@@ -79,7 +78,7 @@
 
   <div class="min-h-screen flex flex-col lg:flex-row">
 
-    <!-- LEFT SIDEBAR (Matches Zertifly Navigation) -->
+    <!-- LEFT SIDEBAR -->
     <aside id="sidebar" class="fixed inset-y-0 left-0 z-50 w-64 bg-white border-r border-slate-200/70 flex flex-col justify-between transform -translate-x-full lg:translate-x-0 lg:static transition-transform duration-200 ease-in-out shrink-0">
       <div>
         <!-- Brand Header -->
@@ -95,11 +94,16 @@
           </button>
         </div>
 
-        <!-- Nav Links -->
+        <!-- Nav Links (Ordered to match section flow) -->
         <nav class="px-4 space-y-1 mt-2">
-          <a href="#overview" onclick="setActiveNav(this)" class="nav-item active flex items-center gap-3.5 px-4 py-3 rounded-xl text-sm text-slate-600 hover:bg-slate-50 transition">
+          <a href="#summary" onclick="setActiveNav(this)" class="nav-item active flex items-center gap-3.5 px-4 py-3 rounded-xl text-sm text-slate-600 hover:bg-slate-50 transition">
             <i class="fa-solid fa-house w-4 text-center"></i>
-            <span>Dashboard</span>
+            <span>Summary & Workflow</span>
+          </a>
+
+          <a href="#projects" onclick="setActiveNav(this)" class="nav-item flex items-center gap-3.5 px-4 py-2.5 rounded-xl text-sm text-slate-600 hover:bg-slate-50 transition">
+            <i class="fa-solid fa-folder-open w-4 text-center text-blue-600"></i>
+            <span>Case Studies</span>
           </a>
 
           <div class="pt-4 pb-1 px-4 text-[11px] font-bold uppercase tracking-wider text-slate-400">
@@ -123,15 +127,11 @@
           </a>
 
           <div class="pt-4 pb-1 px-4 text-[11px] font-bold uppercase tracking-wider text-slate-400">
-            Portfolio
+            Credentials
           </div>
-          <a href="#projects" onclick="setActiveNav(this)" class="nav-item flex items-center gap-3.5 px-4 py-2.5 rounded-xl text-sm text-slate-600 hover:bg-slate-50 transition">
-            <i class="fa-solid fa-folder-open w-4 text-center text-slate-500"></i>
-            <span>Case Studies</span>
-          </a>
           <a href="#education" onclick="setActiveNav(this)" class="nav-item flex items-center gap-3.5 px-4 py-2.5 rounded-xl text-sm text-slate-600 hover:bg-slate-50 transition">
             <i class="fa-solid fa-graduation-cap w-4 text-center text-slate-500"></i>
-            <span>Education</span>
+            <span>Education & NSDA</span>
           </a>
           <a href="#contact" onclick="setActiveNav(this)" class="nav-item flex items-center gap-3.5 px-4 py-2.5 rounded-xl text-sm text-slate-600 hover:bg-slate-50 transition">
             <i class="fa-solid fa-address-card w-4 text-center text-slate-500"></i>
@@ -140,7 +140,7 @@
         </nav>
       </div>
 
-      <!-- Bottom Profile Pill (Matches bottom-left Zertifly user box) -->
+      <!-- Bottom Profile Pill -->
       <div class="p-4 border-t border-slate-100">
         <div class="flex items-center justify-between p-2.5 rounded-2xl hover:bg-slate-50 transition">
           <div class="flex items-center gap-3 min-w-0">
@@ -165,24 +165,22 @@
     <!-- MAIN + RIGHT PANEL CONTAINER -->
     <div class="flex-1 flex flex-col min-w-0">
 
-      <!-- TOP BAR (Matches "Good evening, Rahat!" + Notification + Role Badge) -->
+      <!-- TOP BAR -->
       <header id="overview" class="px-6 lg:px-8 pt-6 pb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <h1 id="greeting-text" class="text-2xl sm:text-3xl font-extrabold text-navy-900 tracking-tight">
             Good evening, Rahat!
           </h1>
-          <p class="text-sm text-slate-500 mt-0.5">Welcome to my interactive Data Analytics Portfolio & Skill Roadmap.</p>
+          <p class="text-sm text-slate-500 mt-0.5">Data Analyst specializing in Excel, MySQL, Power BI & Python.</p>
         </div>
 
         <div class="flex items-center gap-3 self-start sm:self-auto">
-          <!-- Social Quick Icon Button -->
           <a href="https://github.com/rahathossain04" target="_blank" rel="noopener noreferrer" title="GitHub Profile" class="w-10 h-10 rounded-full bg-white border border-slate-200/80 flex items-center justify-center text-navy-900 hover:border-blue-400 shadow-xs transition">
             <i class="fa-brands fa-github"></i>
           </a>
           <a href="https://www.linkedin.com/in/rahat04/" target="_blank" rel="noopener noreferrer" title="LinkedIn Profile" class="w-10 h-10 rounded-full bg-white border border-slate-200/80 flex items-center justify-center text-[#0A66C2] hover:border-blue-400 shadow-xs transition">
             <i class="fa-brands fa-linkedin-in"></i>
           </a>
-          <!-- Navy Pill Dropdown Style CTA (Matches "Level: telc A1") -->
           <a href="https://wa.me/8801788438647" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2.5 px-5 py-2.5 rounded-full bg-navy-900 hover:bg-navy-800 text-white text-sm font-semibold shadow-sm transition">
             <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
             <span>Role: Data Analyst</span>
@@ -191,49 +189,49 @@
         </div>
       </header>
 
-      <!-- TWO-COLUMN DASHBOARD GRID (Center Workspace + Right Summary Card) -->
+      <!-- TWO-COLUMN DASHBOARD GRID -->
       <main class="px-6 lg:px-8 pb-12 grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
 
         <!-- CENTER WORKSPACE (8 Cols) -->
         <div class="xl:col-span-8 space-y-6">
 
-          <!-- HERO ROADMAP CARD (Matches "My exam journey" Soft Blue Banner with 4 Connected Nodes) -->
-          <section class="relative rounded-3xl bg-gradient-to-br from-[#E4EFFA] via-[#EDF4FC] to-[#DCEAF8] border border-blue-200/60 p-6 sm:p-7 shadow-xs overflow-hidden">
-            <!-- Subtle decorative architectural silhouette background -->
+          <!-- 1. EXECUTIVE SUMMARY & ANALYTICS WORKFLOW (First Section) -->
+          <section id="summary" class="relative rounded-3xl bg-gradient-to-br from-[#E4EFFA] via-[#EDF4FC] to-[#DCEAF8] border border-blue-200/60 p-6 sm:p-7 shadow-xs overflow-hidden">
             <div class="absolute inset-x-0 bottom-0 h-32 opacity-15 pointer-events-none flex justify-center items-end gap-8">
               <div class="w-16 h-24 bg-blue-400 rounded-t-full"></div>
               <div class="w-24 h-32 bg-blue-500 rounded-t-2xl"></div>
               <div class="w-16 h-20 bg-blue-400 rounded-t-full"></div>
             </div>
 
-            <!-- Top Row -->
-            <div class="relative flex flex-wrap items-start justify-between gap-4 mb-6">
-              <div>
+            <!-- Top Row: Executive Summary -->
+            <div class="relative flex flex-wrap items-start justify-between gap-4 mb-5">
+              <div class="max-w-xl">
                 <div class="flex items-center gap-2.5">
-                  <i class="fa-solid fa-route text-navy-900 text-lg"></i>
-                  <h2 class="text-xl font-extrabold text-navy-900">My Analytics Workflow</h2>
+                  <i class="fa-solid fa-user-tie text-navy-900 text-lg"></i>
+                  <h2 class="text-xl font-extrabold text-navy-900">Executive Summary & Analytics Workflow</h2>
                 </div>
-                <div class="flex flex-wrap items-center gap-2 text-xs font-medium text-slate-600 mt-1.5">
-                  <span>End-to-End Pipeline</span>
-                  <span>•</span>
+                <p class="text-xs sm:text-sm text-slate-700 leading-relaxed mt-2">
+                  Detail-oriented <strong>Data Analyst</strong> with a Mathematics background and NSDA Level-3 ICT certification. Experienced in building automated <strong>Power Query ETL pipelines</strong>, complex <strong>MySQL</strong> queries (CTEs, Window Functions), interactive <strong>Power BI DAX</strong> dashboards, and <strong>Python</strong> statistical models that turn raw data into clear business decisions.
+                </p>
+                <div class="flex flex-wrap items-center gap-3 text-xs font-medium text-slate-600 mt-2.5">
                   <span class="inline-flex items-center gap-1 text-navy-900 font-semibold">
-                    <i class="fa-solid fa-location-dot text-blue-600"></i> Savar, Dhaka
+                    <i class="fa-solid fa-location-dot text-blue-600"></i> Savar, Dhaka, Bangladesh
                   </span>
+                  <span>•</span>
+                  <a href="#projects" class="inline-flex items-center gap-1 text-xs font-bold text-blue-700 hover:underline">
+                    <i class="fa-solid fa-arrow-down"></i> Jump to Projects
+                  </a>
                 </div>
-                <a href="#projects" class="inline-flex items-center gap-1.5 text-xs font-bold text-blue-700 hover:underline mt-2">
-                  <i class="fa-solid fa-wand-magic-sparkles"></i> Explore Case Studies
-                </a>
               </div>
 
-              <a href="https://github.com/rahathossain04" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-navy-900 hover:bg-navy-800 text-white text-xs font-bold shadow-sm transition">
+              <a href="https://github.com/rahathossain04" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-navy-900 hover:bg-navy-800 text-white text-xs font-bold shadow-sm transition shrink-0">
                 <span>View GitHub</span>
                 <i class="fa-solid fa-chevron-right text-[10px]"></i>
               </a>
             </div>
 
-            <!-- 4-Step Connected Pipeline (Matches the 4 circular nodes with dotted line) -->
+            <!-- 4-Step Connected Pipeline -->
             <div class="relative my-6">
-              <!-- Dotted line behind circles on desktop -->
               <div class="hidden sm:block absolute top-11 left-[12%] right-[12%] h-0.5 dotted-connector z-0"></div>
 
               <div class="relative z-10 grid grid-cols-2 sm:grid-cols-4 gap-4 text-center">
@@ -282,26 +280,51 @@
               </div>
             </div>
 
-            <!-- Bottom Status Pills (Matches "0/4 stops completed" & "Exam in ~7 weeks") -->
+            <!-- Bottom Status Pills -->
             <div class="relative flex flex-wrap items-center justify-between gap-3 pt-2">
               <span class="px-3.5 py-1.5 rounded-full bg-white/90 text-xs font-bold text-navy-900 shadow-2xs">
                 4 / 4 pipeline stages mastered
               </span>
               <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/90 text-xs font-medium text-slate-700 shadow-2xs">
-                <i class="fa-regular fa-calendar text-blue-600"></i>
-                Diploma in ICT (Data Analytics) • <strong class="text-navy-900">NIYD</strong>
+                <i class="fa-solid fa-certificate text-emerald-600"></i>
+                NSDA Certified • <strong class="text-navy-900">Data Analytics</strong>
               </span>
             </div>
           </section>
 
-          <!-- TECHNICAL MASTERY SECTION (Matches "Your overall mastery" 3-Column Progress Card) -->
+          <!-- 2. FEATURED CASE STUDIES SECTION (Immediately after Summary) -->
+          <section id="projects" class="bg-white rounded-3xl border border-slate-200/70 p-6 sm:p-7 shadow-xs">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+              <div>
+                <div class="flex items-center gap-2">
+                  <i class="fa-solid fa-folder-open text-blue-600"></i>
+                  <h2 class="text-lg font-extrabold text-navy-900">Featured Analytics Projects</h2>
+                </div>
+                <p class="text-xs text-slate-500 mt-0.5">Click any project to inspect the business problem, SQL/Python approach & impact</p>
+              </div>
+
+              <!-- Category Filter Pills -->
+              <div id="filter-buttons" class="flex flex-wrap gap-1.5">
+                <button data-filter="all" class="filter-btn px-3 py-1.5 rounded-full text-xs font-bold bg-navy-900 text-white transition">All</button>
+                <button data-filter="bi" class="filter-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition">Power BI / Excel</button>
+                <button data-filter="sql" class="filter-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition">MySQL</button>
+                <button data-filter="python" class="filter-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition">Python & ML</button>
+              </div>
+            </div>
+
+            <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <!-- Rendered via JS -->
+            </div>
+          </section>
+
+          <!-- 3. TECHNICAL MASTERY SECTION -->
           <section id="skills" class="bg-white rounded-3xl border border-slate-200/70 p-6 sm:p-7 shadow-xs">
             <div class="flex flex-wrap items-center justify-between gap-2 mb-6">
               <div class="flex items-center gap-2">
                 <i class="fa-solid fa-bullseye text-blue-600"></i>
                 <h2 class="text-lg font-extrabold text-navy-900">Core Technical Mastery</h2>
               </div>
-              <span class="text-xs text-slate-400 font-medium">NIYD Data Analytics Curriculum</span>
+              <span class="text-xs text-slate-400 font-medium">NIYD & NSDA Competency Stack</span>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -361,40 +384,42 @@
             </div>
           </section>
 
-          <!-- FEATURED CASE STUDIES SECTION -->
-          <section id="projects" class="bg-white rounded-3xl border border-slate-200/70 p-6 sm:p-7 shadow-xs">
-            <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
-              <div>
-                <h2 class="text-lg font-extrabold text-navy-900">Featured Analytics Case Studies</h2>
-                <p class="text-xs text-slate-500 mt-0.5">Click any project to inspect the business problem, SQL/Python approach & impact</p>
-              </div>
-
-              <!-- Category Filter Pills -->
-              <div id="filter-buttons" class="flex flex-wrap gap-1.5">
-                <button data-filter="all" class="filter-btn px-3 py-1.5 rounded-full text-xs font-bold bg-navy-900 text-white transition">All</button>
-                <button data-filter="bi" class="filter-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition">Power BI / Excel</button>
-                <button data-filter="sql" class="filter-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition">MySQL</button>
-                <button data-filter="python" class="filter-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition">Python & ML</button>
-              </div>
-            </div>
-
-            <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <!-- Rendered via JS -->
-            </div>
-          </section>
-
-          <!-- EDUCATION & ACADEMIC QUALIFICATIONS SECTION -->
+          <!-- 4. EDUCATION, SPECIALIZATION & SKILL CERTIFICATES (At the very bottom) -->
           <section id="education" class="bg-white rounded-3xl border border-slate-200/70 p-6 sm:p-7 shadow-xs">
             <div class="flex items-center justify-between mb-5">
               <div class="flex items-center gap-2">
                 <i class="fa-solid fa-graduation-cap text-blue-600"></i>
-                <h2 class="text-lg font-extrabold text-navy-900">Education & Training</h2>
+                <h2 class="text-lg font-extrabold text-navy-900">Education, Specialization & Skill Certificates</h2>
               </div>
-              <span class="text-xs font-mono text-slate-400">Academic Record</span>
+              <span class="text-xs font-mono text-slate-400">Credentials</span>
             </div>
 
-            <div class="space-y-3">
-              <!-- Diploma in ICT -->
+            <div class="space-y-3.5">
+              <!-- NSDA National Skills Certificate (New) -->
+              <div class="p-4 rounded-2xl bg-emerald-50/60 border border-emerald-200/80 flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+                <div>
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span class="px-2 py-0.5 rounded-md bg-emerald-700 text-white text-[10px] font-bold">NATIONAL SKILLS CERTIFICATE</span>
+                    <span class="text-xs font-mono font-semibold text-emerald-800">Issued: 28 Sep 2025 • Valid until: 27 Sep 2030</span>
+                  </div>
+                  <h3 class="font-bold text-navy-900 text-sm sm:text-base mt-1.5">Computer Operation, Level-3 (360 Hours)</h3>
+                  <p class="text-xs text-slate-600 mt-0.5">National Skills Development Authority (NSDA) • Chief Adviser's Office, Govt. of Bangladesh (BNQF)</p>
+                  <div class="flex flex-wrap gap-1.5 mt-2.5 text-[11px] font-mono text-slate-600">
+                    <span class="px-2 py-0.5 rounded bg-white border border-emerald-100">Serial: NSC-ICT-CO-L3-016260</span>
+                    <span class="px-2 py-0.5 rounded bg-white border border-emerald-100">Reg: REG-ICT-CO-L3-017344</span>
+                  </div>
+                  <p class="text-[11px] text-slate-500 mt-2">
+                    <strong>Competencies:</strong> Spreadsheet Preparation, Word Processing, Presentations, Digital Resource Management, Client Communication & ICT Workplace Ethics.
+                  </p>
+                </div>
+                <div class="sm:text-right shrink-0">
+                  <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-white text-emerald-700 text-xs font-bold border border-emerald-200">
+                    <i class="fa-solid fa-circle-check"></i> Verified
+                  </span>
+                </div>
+              </div>
+
+              <!-- Diploma in ICT (Data Analytics) -->
               <div class="p-4 rounded-2xl bg-softblue/60 border border-blue-200/60 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div>
                   <div class="flex items-center gap-2">
@@ -449,7 +474,7 @@
 
         </div>
 
-        <!-- RIGHT PROFILE & QUICK ACTION PANEL (4 Cols - Matches "Chance of passing" Right Card) -->
+        <!-- RIGHT PROFILE & QUICK ACTION PANEL (4 Cols) -->
         <aside id="contact" class="xl:col-span-4 bg-white rounded-3xl border border-slate-200/70 p-6 shadow-xs space-y-6">
           
           <!-- Header -->
@@ -461,7 +486,7 @@
             <span class="px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-[11px] font-bold">Available</span>
           </div>
 
-          <!-- Circular Profile Ring (Matches the circular gauge in the right panel) -->
+          <!-- Circular Profile Ring -->
           <div class="flex flex-col items-center text-center py-2">
             <div class="relative w-36 h-36 rounded-full p-1.5 bg-gradient-to-tr from-blue-600 via-emerald-400 to-navy-900 shadow-md">
               <img 
@@ -477,7 +502,7 @@
             </p>
           </div>
 
-          <!-- Numbered Highlights (Matches "TO GET YOUR ESTIMATE 1, 2") -->
+          <!-- Numbered Highlights -->
           <div class="border-t border-slate-100 pt-5">
             <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-3">How I Add Value</p>
             <div class="space-y-3">
@@ -498,7 +523,7 @@
             </div>
           </div>
 
-          <!-- Direct Action Rows (Matches Lesen / Hören / Schreiben / Sprechen action rows) -->
+          <!-- Direct Action Rows -->
           <div class="border-t border-slate-100 pt-5 space-y-2.5">
             <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2">Connect Directly</p>
 
@@ -578,7 +603,7 @@
   </div>
 
   <script>
-    // Dynamic Greeting based on time of day
+    // Dynamic Greeting
     const hour = new Date().getHours();
     const greetingEl = document.getElementById('greeting-text');
     if (hour < 12) greetingEl.textContent = "Good morning, Rahat!";
