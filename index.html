@@ -3,519 +3,429 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Rahat Hossain | Data Analyst Portfolio</title>
+  <title>Rahat Hossain — Data Analyst & BI Developer</title>
+  <meta name="description" content="International Data Analyst Portfolio of Rahat Hossain specializing in SQL, Power BI, Python, and Excel Analytics." />
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <script>
     tailwind.config = {
       darkMode: 'class',
       theme: {
         extend: {
           fontFamily: {
-            sans: ['Inter', 'sans-serif'],
-            mono: ['JetBrains Mono', 'monospace'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
           },
           colors: {
-            brand: {
-              50: '#eff6ff',
-              100: '#dbeafe',
-              500: '#3b82f6',
-              600: '#2563eb',
-              700: '#1d4ed8',
-              900: '#1e3a8a',
-            },
-            accent: '#10b981'
+            obsidian: '#090D16',
+            surface: '#111827',
+            accent: {
+              blue: '#2563EB',
+              cyan: '#06B6D4',
+              emerald: '#10B981'
+            }
           }
         }
       }
     }
   </script>
   <style>
-    .glass-card {
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
+    .glass-nav {
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+    .bento-card {
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+    .bento-card:hover {
+      transform: translateY(-2px);
     }
   </style>
 </head>
-<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-300">
+<body class="bg-[#FAFAFA] text-slate-900 dark:bg-obsidian dark:text-slate-100 antialiased selection:bg-blue-600 selection:text-white transition-colors duration-300">
 
-  <!-- Navigation -->
-  <nav class="sticky top-0 z-50 border-b border-slate-200/80 dark:border-slate-800/80 bg-white/80 dark:bg-slate-950/80 glass-card">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex justify-between items-center h-16">
-        <a href="#" class="flex items-center gap-2 font-mono font-bold text-lg tracking-tight text-brand-600 dark:text-brand-500">
-          <i class="fa-solid fa-chart-line"></i>
-          <span>rahat.analytics</span>
+  <!-- Sticky Glass Navigation -->
+  <nav class="sticky top-0 z-50 border-b border-slate-200/80 dark:border-slate-800/80 bg-white/85 dark:bg-obsidian/85 glass-nav">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-2.5 font-bold tracking-tight text-slate-900 dark:text-white">
+        <span class="w-8 h-8 rounded-lg bg-slate-900 dark:bg-white text-white dark:text-slate-900 flex items-center justify-center font-mono text-xs font-extrabold">RH</span>
+        <span class="text-base sm:text-lg">Rahat Hossain</span>
+      </a>
+
+      <div class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-600 dark:text-slate-400">
+        <a href="#summary" class="hover:text-slate-950 dark:hover:text-white transition">Summary</a>
+        <a href="#projects" class="hover:text-slate-950 dark:hover:text-white transition">Case Studies</a>
+        <a href="#skills" class="hover:text-slate-950 dark:hover:text-white transition">Tech Stack</a>
+        <a href="#education" class="hover:text-slate-950 dark:hover:text-white transition">Credentials</a>
+      </div>
+
+      <div class="flex items-center gap-2.5">
+        <button id="theme-toggle" aria-label="Toggle Theme" class="w-9 h-9 rounded-lg border border-slate-200 dark:border-slate-800 flex items-center justify-center text-slate-600 dark:text-amber-400 hover:bg-slate-100 dark:hover:bg-slate-900 transition">
+          <i id="theme-icon" class="fa-solid fa-moon text-sm"></i>
+        </button>
+        <a href="https://wa.me/8801788438647" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-slate-900 dark:bg-white text-white dark:text-slate-900 hover:opacity-90 text-xs sm:text-sm font-semibold transition">
+          <span>Let's Talk</span>
+          <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
         </a>
-
-        <div class="hidden md:flex items-center space-x-8 text-sm font-medium">
-          <a href="#summary" class="hover:text-brand-600 dark:hover:text-brand-400 transition">Summary</a>
-          <a href="#projects" class="hover:text-brand-600 dark:hover:text-brand-400 transition">Projects</a>
-          <a href="#skills" class="hover:text-brand-600 dark:hover:text-brand-400 transition">Skills</a>
-          <a href="#education" class="hover:text-brand-600 dark:hover:text-brand-400 transition">Education</a>
-          <a href="#contact" class="hover:text-brand-600 dark:hover:text-brand-400 transition">Contact</a>
-        </div>
-
-        <div class="flex items-center gap-3">
-          <button id="theme-toggle" aria-label="Toggle Dark Mode" class="p-2 rounded-lg border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-900 transition">
-            <i id="theme-icon" class="fa-solid fa-moon text-slate-600 dark:text-amber-400"></i>
-          </button>
-          <a href="https://wa.me/8801788438647" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-brand-600 hover:bg-brand-700 text-white text-sm font-medium transition shadow-sm">
-            <i class="fa-brands fa-whatsapp"></i> Hire Me
-          </a>
-        </div>
       </div>
     </div>
   </nav>
 
-  <!-- Hero Section -->
-  <header class="relative pt-14 pb-16 lg:pt-20 lg:pb-20 overflow-hidden">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-        <!-- Left Text Content -->
-        <div class="lg:col-span-7">
-          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono font-medium bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/20 mb-6">
-            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-            Open to Data Analyst Roles & Freelance Projects
+  <!-- HERO & EXECUTIVE SUMMARY SECTION -->
+  <header id="summary" class="pt-12 pb-16 lg:pt-20 lg:pb-20">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        
+        <!-- Left Executive Pitch -->
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-700 dark:text-emerald-400 text-xs font-mono font-medium">
+            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span>
+            Available for Global Remote & On-Site Data Analyst Roles
           </div>
 
-          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-tight mb-6">
-            Hi, I'm <span class="text-brand-600 dark:text-brand-500">Rahat Hossain</span>.<br />
-            I turn raw data into <span class="underline decoration-emerald-500/60 decoration-4 underline-offset-4">business decisions</span>.
+          <h1 class="text-4xl sm:text-5xl lg:text-[3.4rem] font-extrabold tracking-tight leading-[1.12] text-slate-950 dark:text-white">
+            Turning complex data into <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-cyan-500">measurable revenue</span> & strategy.
           </h1>
 
-          <p class="text-lg text-slate-600 dark:text-slate-400 leading-relaxed mb-8 max-w-2xl">
-            Data Analyst specializing in <strong>Excel, MySQL, Power BI, and Python</strong>. I build automated ETL workflows, relational data models, and executive dashboards that uncover actionable revenue and operational insights.
+          <p class="text-base sm:text-lg text-slate-600 dark:text-slate-400 leading-relaxed max-w-2xl">
+            I’m <strong>Rahat Hossain</strong>, a Data Analyst with a Mathematics background and NSDA Level-3 ICT certification. I architect automated <strong>ETL pipelines</strong>, write high-performance <strong>MySQL</strong> analytical queries, and design executive <strong>Power BI</strong> dashboards that eliminate guesswork.
           </p>
 
-          <div class="flex flex-wrap items-center gap-3">
-            <a href="#projects" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-medium transition shadow-lg shadow-brand-600/20">
-              <i class="fa-solid fa-folder-open"></i> View Projects
+          <!-- Primary CTA & Direct Links -->
+          <div class="flex flex-wrap items-center gap-3 pt-1">
+            <a href="#projects" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold shadow-lg shadow-blue-600/20 transition">
+              <span>Explore Case Studies</span>
+              <i class="fa-solid fa-arrow-down text-xs"></i>
             </a>
-            <a href="https://www.linkedin.com/in/rahat04/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 hover:border-[#0A66C2] font-medium transition">
-              <i class="fa-brands fa-linkedin text-[#0A66C2] text-lg"></i> LinkedIn
+            <a href="https://www.linkedin.com/in/rahat04/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-3 rounded-xl bg-white dark:bg-surface border border-slate-200 dark:border-slate-800 hover:border-blue-500 text-sm font-semibold transition">
+              <i class="fa-brands fa-linkedin text-[#0A66C2] text-base"></i>
+              <span>LinkedIn</span>
             </a>
-            <a href="https://github.com/rahathossain04" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 hover:border-slate-500 font-medium transition">
-              <i class="fa-brands fa-github text-lg"></i> GitHub
+            <a href="https://github.com/rahathossain04" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-3 rounded-xl bg-white dark:bg-surface border border-slate-200 dark:border-slate-800 hover:border-slate-500 text-sm font-semibold transition">
+              <i class="fa-brands fa-github text-base"></i>
+              <span>GitHub</span>
             </a>
-            <a href="https://wa.me/8801788438647" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl border border-emerald-500/40 bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 hover:bg-emerald-500 hover:text-white font-medium transition">
-              <i class="fa-brands fa-whatsapp text-lg"></i> WhatsApp
+            <a href="https://wa.me/8801788438647" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-3 rounded-xl bg-white dark:bg-surface border border-slate-200 dark:border-slate-800 hover:border-emerald-500 text-sm font-semibold transition">
+              <i class="fa-brands fa-whatsapp text-emerald-500 text-base"></i>
+              <span>WhatsApp</span>
             </a>
           </div>
         </div>
 
-        <!-- Right Profile Photo Card -->
+        <!-- Right Profile Card -->
         <div class="lg:col-span-5 flex justify-center lg:justify-end">
-          <div class="relative group">
-            <div class="absolute -inset-2 rounded-3xl bg-gradient-to-tr from-brand-600 via-emerald-500 to-brand-400 opacity-30 blur-xl group-hover:opacity-50 transition duration-500"></div>
-            
-            <div class="relative w-72 sm:w-80 rounded-3xl overflow-hidden border-2 border-white dark:border-slate-800 bg-white dark:bg-slate-900 shadow-2xl">
+          <div class="w-full max-w-sm rounded-3xl bg-white dark:bg-surface border border-slate-200/90 dark:border-slate-800 p-4 shadow-xl">
+            <div class="relative rounded-2xl overflow-hidden bg-slate-100 dark:bg-slate-900 aspect-[4/4.3]">
               <img 
                 src="WhatsApp Image 2026-11-13 at 1.46.53 PM.jpeg" 
                 alt="Rahat Hossain - Data Analyst" 
-                class="w-full h-80 sm:h-96 object-cover object-top"
+                class="w-full h-full object-cover object-top"
                 onerror="this.src='https://ui-avatars.com/api/?name=Rahat+Hossain&background=2563eb&color=fff&size=512&font-size=0.35'"
               />
-              <div class="p-4 bg-white/95 dark:bg-slate-900/95 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
+              <div class="absolute bottom-3 left-3 right-3 px-3.5 py-2.5 rounded-xl bg-white/90 dark:bg-slate-950/90 backdrop-blur-md border border-slate-200/60 dark:border-slate-800 flex items-center justify-between">
                 <div>
-                  <p class="font-bold text-slate-900 dark:text-white text-sm">Rahat Hossain</p>
-                  <p class="text-xs font-mono text-slate-500 dark:text-slate-400">Data Analyst • Dhaka, BD</p>
+                  <p class="text-xs font-bold text-slate-900 dark:text-white">Rahat Hossain</p>
+                  <p class="text-[11px] font-mono text-slate-500 dark:text-slate-400">Dhaka, Bangladesh (UTC+6)</p>
                 </div>
-                <div class="flex items-center gap-2">
-                  <a href="https://github.com/rahathossain04" target="_blank" rel="noopener noreferrer" aria-label="Rahat Hossain GitHub" class="w-8 h-8 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-900 hover:text-white dark:hover:bg-white dark:hover:text-slate-900 flex items-center justify-center transition">
-                    <i class="fa-brands fa-github text-sm"></i>
-                  </a>
-                  <a href="https://www.linkedin.com/in/rahat04/" target="_blank" rel="noopener noreferrer" aria-label="Rahat Hossain LinkedIn" class="w-8 h-8 rounded-lg bg-[#0A66C2]/10 text-[#0A66C2] hover:bg-[#0A66C2] hover:text-white flex items-center justify-center transition">
-                    <i class="fa-brands fa-linkedin-in text-sm"></i>
-                  </a>
-                </div>
+                <span class="px-2 py-0.5 rounded-md bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 text-[10px] font-mono font-bold">
+                  OPEN TO WORK
+                </span>
+              </div>
+            </div>
+
+            <!-- Mini Proof Strip inside Profile Card -->
+            <div class="grid grid-cols-3 gap-2 pt-4 text-center">
+              <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-900/70">
+                <p class="text-base font-extrabold font-mono text-blue-600 dark:text-blue-400">SQL</p>
+                <p class="text-[10px] text-slate-500 mt-0.5">CTEs & Window</p>
+              </div>
+              <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-900/70">
+                <p class="text-base font-extrabold font-mono text-amber-600 dark:text-amber-400">DAX</p>
+                <p class="text-[10px] text-slate-500 mt-0.5">Star Schema BI</p>
+              </div>
+              <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-900/70">
+                <p class="text-base font-extrabold font-mono text-emerald-600 dark:text-emerald-400">Python</p>
+                <p class="text-[10px] text-slate-500 mt-0.5">Pandas & ML</p>
               </div>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- Quick Impact Metrics -->
-      <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-14">
-        <div class="p-5 rounded-2xl bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 shadow-sm">
-          <div class="text-2xl sm:text-3xl font-bold font-mono text-brand-600 dark:text-brand-500">4+</div>
-          <div class="text-sm text-slate-600 dark:text-slate-400 mt-1">End-to-End Case Studies</div>
+      <!-- Executive Impact Metrics Bar -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mt-14">
+        <div class="p-5 rounded-2xl bg-white dark:bg-surface border border-slate-200/80 dark:border-slate-800">
+          <p class="text-xs font-mono text-slate-500 uppercase">Reporting Efficiency</p>
+          <p class="text-2xl sm:text-3xl font-extrabold text-slate-950 dark:text-white mt-1">-75% Time</p>
+          <p class="text-xs text-emerald-600 dark:text-emerald-400 mt-1 font-medium">Via Power Query & DAX automation</p>
         </div>
-        <div class="p-5 rounded-2xl bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 shadow-sm">
-          <div class="text-2xl sm:text-3xl font-bold font-mono text-emerald-600 dark:text-emerald-400">MySQL & DAX</div>
-          <div class="text-sm text-slate-600 dark:text-slate-400 mt-1">Relational Modeling & BI</div>
+        <div class="p-5 rounded-2xl bg-white dark:bg-surface border border-slate-200/80 dark:border-slate-800">
+          <p class="text-xs font-mono text-slate-500 uppercase">Predictive Modeling</p>
+          <p class="text-2xl sm:text-3xl font-extrabold text-slate-950 dark:text-white mt-1">84% Acc.</p>
+          <p class="text-xs text-blue-600 dark:text-blue-400 mt-1 font-medium">Customer churn classification</p>
         </div>
-        <div class="p-5 rounded-2xl bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 shadow-sm">
-          <div class="text-2xl sm:text-3xl font-bold font-mono text-brand-600 dark:text-brand-500">Python</div>
-          <div class="text-sm text-slate-600 dark:text-slate-400 mt-1">NumPy, Pandas & ML</div>
+        <div class="p-5 rounded-2xl bg-white dark:bg-surface border border-slate-200/80 dark:border-slate-800">
+          <p class="text-xs font-mono text-slate-500 uppercase">Cohort Analytics</p>
+          <p class="text-2xl sm:text-3xl font-extrabold text-slate-950 dark:text-white mt-1">Top 10%</p>
+          <p class="text-xs text-cyan-600 dark:text-cyan-400 mt-1 font-medium">High-LTV segmentation in MySQL</p>
         </div>
-        <div class="p-5 rounded-2xl bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 shadow-sm">
-          <div class="text-2xl sm:text-3xl font-bold font-mono text-emerald-600 dark:text-emerald-400">NSDA L-3</div>
-          <div class="text-sm text-slate-600 dark:text-slate-400 mt-1">Certified ICT Operations</div>
+        <div class="p-5 rounded-2xl bg-white dark:bg-surface border border-slate-200/80 dark:border-slate-800">
+          <p class="text-xs font-mono text-slate-500 uppercase">National Credential</p>
+          <p class="text-2xl sm:text-3xl font-extrabold text-slate-950 dark:text-white mt-1">NSDA L-3</p>
+          <p class="text-xs text-slate-500 mt-1 font-medium">Govt. Certified ICT Operations</p>
         </div>
       </div>
     </div>
   </header>
 
-  <!-- 1. Executive Summary Section (First) -->
-  <section id="summary" class="py-16 border-t border-slate-200/70 dark:border-slate-800/70">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-        <div class="lg:col-span-7">
-          <h2 class="text-sm font-mono uppercase tracking-wider text-brand-600 dark:text-brand-400 font-semibold mb-2">Executive Summary</h2>
-          <h3 class="text-2xl sm:text-3xl font-bold mb-4">Bridging the gap between complex datasets and clear strategy.</h3>
-          <p class="text-slate-600 dark:text-slate-400 leading-relaxed mb-4">
-            I am a detail-oriented Data Analyst based in Savar, Dhaka, with a Mathematics background and NSDA Level-3 ICT certification. I specialize in structured data workflows—from raw data extraction and cleaning to star-schema data modeling, statistical analysis, and interactive dashboard storytelling.
-          </p>
-          <p class="text-slate-600 dark:text-slate-400 leading-relaxed mb-6">
-            Whether optimizing queries in MySQL using CTEs and Window Functions, building automated Power Query pipelines in Excel, or designing dynamic DAX measures in Power BI, my goal is to ensure every metric answers a real business question.
-          </p>
-          <div class="flex flex-wrap gap-3 text-xs font-mono">
-            <span class="px-3 py-1.5 rounded-lg bg-slate-200/70 dark:bg-slate-800 text-slate-700 dark:text-slate-300"><i class="fa-solid fa-check text-emerald-500 mr-1.5"></i>ETL & Power Query</span>
-            <span class="px-3 py-1.5 rounded-lg bg-slate-200/70 dark:bg-slate-800 text-slate-700 dark:text-slate-300"><i class="fa-solid fa-check text-emerald-500 mr-1.5"></i>Star Schema Modeling</span>
-            <span class="px-3 py-1.5 rounded-lg bg-slate-200/70 dark:bg-slate-800 text-slate-700 dark:text-slate-300"><i class="fa-solid fa-check text-emerald-500 mr-1.5"></i>Statistical & Predictive Analytics</span>
-          </div>
-        </div>
-
-        <div class="lg:col-span-5">
-          <div class="p-6 rounded-2xl bg-slate-900 text-slate-100 font-mono text-xs sm:text-sm shadow-xl border border-slate-800">
-            <div class="flex items-center gap-2 pb-4 mb-4 border-b border-slate-800">
-              <span class="w-3 h-3 rounded-full bg-rose-500"></span>
-              <span class="w-3 h-3 rounded-full bg-amber-500"></span>
-              <span class="w-3 h-3 rounded-full bg-emerald-500"></span>
-              <span class="ml-2 text-slate-400 text-xs">analyst_profile.py</span>
-            </div>
-            <pre class="overflow-x-auto leading-relaxed"><code><span class="text-purple-400">class</span> <span class="text-amber-300">DataAnalyst</span>:
-    <span class="text-purple-400">def</span> <span class="text-blue-400">__init__</span>(<span class="text-rose-300">self</span>):
-        <span class="text-rose-300">self</span>.name = <span class="text-emerald-400">"Rahat Hossain"</span>
-        <span class="text-rose-300">self</span>.location = <span class="text-emerald-400">"Dhaka, Bangladesh"</span>
-        <span class="text-rose-300">self</span>.core_stack = [
-            <span class="text-emerald-400">"Excel & Power Query"</span>,
-            <span class="text-emerald-400">"MySQL & RDBMS"</span>,
-            <span class="text-emerald-400">"Power BI & DAX"</span>,
-            <span class="text-emerald-400">"Python (NumPy, Pandas)"</span>,
-            <span class="text-emerald-400">"Statistics & ML Automation"</span>
-        ]
-
-    <span class="text-purple-400">def</span> <span class="text-blue-400">solve_problem</span>(<span class="text-rose-300">self</span>, raw_data):
-        clean_df = <span class="text-rose-300">self</span>.etl_transform(raw_data)
-        <span class="text-purple-400">return</span> <span class="text-rose-300">self</span>.deliver_insights(clean_df)</code></pre>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 2. Featured Projects Section (Immediately after Summary) -->
-  <section id="projects" class="py-16 border-t border-slate-200/70 dark:border-slate-800/70 bg-white/50 dark:bg-slate-900/30">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
+  <!-- SECTION 2: SELECTED CASE STUDIES (PROJECTS FIRST) -->
+  <section id="projects" class="py-16 border-t border-slate-200/80 dark:border-slate-800/80">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
         <div>
-          <h2 class="text-sm font-mono uppercase tracking-wider text-brand-600 dark:text-brand-400 font-semibold mb-2">Featured Work</h2>
-          <h3 class="text-2xl sm:text-3xl font-bold">Analytics Case Studies</h3>
+          <p class="text-xs font-mono uppercase tracking-widest text-blue-600 dark:text-blue-400 font-semibold mb-2">01 / Selected Work</p>
+          <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">End-to-End Analytics Case Studies</h2>
+          <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">Structured by Business Problem → Technical Architecture → Quantified Business Impact.</p>
         </div>
 
-        <!-- Filter Buttons -->
+        <!-- Filter Pills -->
         <div id="filter-buttons" class="flex flex-wrap gap-2">
-          <button data-filter="all" class="filter-btn active px-4 py-2 rounded-lg text-xs font-mono font-medium bg-brand-600 text-white transition">All Projects</button>
-          <button data-filter="sql" class="filter-btn px-4 py-2 rounded-lg text-xs font-mono font-medium bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-brand-500 transition">MySQL</button>
-          <button data-filter="python" class="filter-btn px-4 py-2 rounded-lg text-xs font-mono font-medium bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-brand-500 transition">Python & ML</button>
-          <button data-filter="bi" class="filter-btn px-4 py-2 rounded-lg text-xs font-mono font-medium bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-brand-500 transition">Power BI / Excel</button>
+          <button data-filter="all" class="filter-btn px-4 py-2 rounded-xl text-xs font-mono font-semibold bg-slate-900 dark:bg-white text-white dark:text-slate-900 transition">All (4)</button>
+          <button data-filter="bi" class="filter-btn px-4 py-2 rounded-xl text-xs font-mono font-semibold bg-white dark:bg-surface border border-slate-200 dark:border-slate-800 hover:border-blue-500 transition">Power BI & Excel</button>
+          <button data-filter="sql" class="filter-btn px-4 py-2 rounded-xl text-xs font-mono font-semibold bg-white dark:bg-surface border border-slate-200 dark:border-slate-800 hover:border-blue-500 transition">MySQL</button>
+          <button data-filter="python" class="filter-btn px-4 py-2 rounded-xl text-xs font-mono font-semibold bg-white dark:bg-surface border border-slate-200 dark:border-slate-800 hover:border-blue-500 transition">Python & ML</button>
         </div>
       </div>
 
-      <!-- Projects Grid -->
+      <!-- Case Studies Grid -->
       <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <!-- Injected dynamically via JS -->
+        <!-- Injected dynamically -->
       </div>
     </div>
   </section>
 
-  <!-- 3. Technical Skills Section -->
-  <section id="skills" class="py-16 border-t border-slate-200/70 dark:border-slate-800/70">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+  <!-- SECTION 3: CORE TECHNICAL STACK (BENTO GRID) -->
+  <section id="skills" class="py-16 border-t border-slate-200/80 dark:border-slate-800/80 bg-slate-100/50 dark:bg-slate-900/20">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8">
       <div class="mb-10">
-        <h2 class="text-sm font-mono uppercase tracking-wider text-brand-600 dark:text-brand-400 font-semibold mb-2">Technical Stack</h2>
-        <h3 class="text-2xl sm:text-3xl font-bold">Core Data Analytics Skills</h3>
+        <p class="text-xs font-mono uppercase tracking-widest text-blue-600 dark:text-blue-400 font-semibold mb-2">02 / Technical Arsenal</p>
+        <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Core Data Analytics Stack</h2>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-        <!-- Skill Card 1: Excel -->
-        <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-emerald-500/50 transition shadow-sm">
-          <div class="w-11 h-11 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center text-xl mb-4">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+        <!-- Excel -->
+        <div class="bento-card p-6 rounded-2xl bg-white dark:bg-surface border border-slate-200/80 dark:border-slate-800">
+          <div class="w-10 h-10 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center text-lg mb-4">
             <i class="fa-solid fa-file-excel"></i>
           </div>
-          <h4 class="font-bold text-lg mb-3">Data Analysis with Excel</h4>
-          <ul class="space-y-2 text-sm text-slate-600 dark:text-slate-400">
-            <li>• Power Query (Merge, Append & ETL)</li>
-            <li>• XLOOKUP, INDEX/MATCH & Nested IF</li>
-            <li>• PivotTables, PivotCharts & Slicers</li>
-            <li>• Conditional Aggregation (SUMIFS/COUNTIFS)</li>
-            <li>• Dynamic KPI Dashboards & Variance</li>
-          </ul>
+          <h3 class="font-bold text-base mb-2">Excel & Power Query</h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mb-4">Automated ETL & financial modeling</p>
+          <div class="flex flex-wrap gap-1.5 text-[11px] font-mono">
+            <span class="px-2 py-1 rounded bg-slate-100 dark:bg-slate-800">Power Query</span>
+            <span class="px-2 py-1 rounded bg-slate-100 dark:bg-slate-800">XLOOKUP</span>
+            <span class="px-2 py-1 rounded bg-slate-100 dark:bg-slate-800">INDEX/MATCH</span>
+            <span class="px-2 py-1 rounded bg-slate-100 dark:bg-slate-800">PivotCharts</span>
+            <span class="px-2 py-1 rounded bg-slate-100 dark:bg-slate-800">KPI Variance</span>
+          </div>
         </div>
 
-        <!-- Skill Card 2: MySQL & DBMS -->
-        <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-brand-500/50 transition shadow-sm">
-          <div class="w-11 h-11 rounded-xl bg-blue-500/10 text-blue-600 dark:text-blue-400 flex items-center justify-center text-xl mb-4">
+        <!-- MySQL -->
+        <div class="bento-card p-6 rounded-2xl bg-white dark:bg-surface border border-slate-200/80 dark:border-slate-800">
+          <div class="w-10 h-10 rounded-xl bg-blue-500/10 text-blue-600 dark:text-blue-400 flex items-center justify-center text-lg mb-4">
             <i class="fa-solid fa-database"></i>
           </div>
-          <h4 class="font-bold text-lg mb-3">Database & MySQL</h4>
-          <ul class="space-y-2 text-sm text-slate-600 dark:text-slate-400">
-            <li>• Complex JOINs, Subqueries & Views</li>
-            <li>• Common Table Expressions (CTEs)</li>
-            <li>• Window Functions (RANK, LAG, LEAD)</li>
-            <li>• DDL/DML, Constraints & Data Integrity</li>
-            <li>• MySQL + Power BI DirectQuery/Import</li>
-          </ul>
+          <h3 class="font-bold text-base mb-2">MySQL & RDBMS</h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mb-4">Relational querying & BI views</p>
+          <div class="flex flex-wrap gap-1.5 text-[11px] font-mono">
+            <span class="px-2 py-1 rounded bg-slate-100 dark:bg-slate-800">Window Functions</span>
+            <span class="px-2 py-1 rounded bg-slate-100 dark:bg-slate-800">CTEs (WITH)</span>
+            <span class="px-2 py-1 rounded bg-slate-100 dark:bg-slate-800">Complex JOINs</span>
+            <span class="px-2 py-1 rounded bg-slate-100 dark:bg-slate-800">Views & DDL</span>
+            <span class="px-2 py-1 rounded bg-slate-100 dark:bg-slate-800">DirectQuery</span>
+          </div>
         </div>
 
-        <!-- Skill Card 3: Power BI -->
-        <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-amber-500/50 transition shadow-sm">
-          <div class="w-11 h-11 rounded-xl bg-amber-500/10 text-amber-600 dark:text-amber-400 flex items-center justify-center text-xl mb-4">
+        <!-- Power BI -->
+        <div class="bento-card p-6 rounded-2xl bg-white dark:bg-surface border border-slate-200/80 dark:border-slate-800">
+          <div class="w-10 h-10 rounded-xl bg-amber-500/10 text-amber-600 dark:text-amber-400 flex items-center justify-center text-lg mb-4">
             <i class="fa-solid fa-chart-pie"></i>
           </div>
-          <h4 class="font-bold text-lg mb-3">Power BI & Storytelling</h4>
-          <ul class="space-y-2 text-sm text-slate-600 dark:text-slate-400">
-            <li>• DAX (CALCULATE, Filter Context, ALL)</li>
-            <li>• Time Intelligence (YoY, MoM, YTD)</li>
-            <li>• Star & Snowflake Schema Modeling</li>
-            <li>• Drill-Through, Bookmarks & What-If</li>
-            <li>• Power BI Service, RLS & Publishing</li>
-          </ul>
+          <h3 class="font-bold text-base mb-2">Power BI & Storytelling</h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mb-4">Data modeling & executive visuals</p>
+          <div class="flex flex-wrap gap-1.5 text-[11px] font-mono">
+            <span class="px-2 py-1 rounded bg-slate-100 dark:bg-slate-800">DAX Measures</span>
+            <span class="px-2 py-1 rounded bg-slate-100 dark:bg-slate-800">Star Schema</span>
+            <span class="px-2 py-1 rounded bg-slate-100 dark:bg-slate-800">YoY / MoM</span>
+            <span class="px-2 py-1 rounded bg-slate-100 dark:bg-slate-800">Drill-Through</span>
+            <span class="px-2 py-1 rounded bg-slate-100 dark:bg-slate-800">Power BI Service</span>
+          </div>
         </div>
 
-        <!-- Skill Card 4: Python, Stats & ML -->
-        <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-purple-500/50 transition shadow-sm">
-          <div class="w-11 h-11 rounded-xl bg-purple-500/10 text-purple-600 dark:text-purple-400 flex items-center justify-center text-xl mb-4">
+        <!-- Python & ML -->
+        <div class="bento-card p-6 rounded-2xl bg-white dark:bg-surface border border-slate-200/80 dark:border-slate-800">
+          <div class="w-10 h-10 rounded-xl bg-purple-500/10 text-purple-600 dark:text-purple-400 flex items-center justify-center text-lg mb-4">
             <i class="fa-brands fa-python"></i>
           </div>
-          <h4 class="font-bold text-lg mb-3">Python, Stats & AI</h4>
-          <ul class="space-y-2 text-sm text-slate-600 dark:text-slate-400">
-            <li>• Python, NumPy & Pandas Manipulation</li>
-            <li>• Statistics for Data Analysis</li>
-            <li>• Machine Learning for Data Analytics</li>
-            <li>• AI Automation Workflows</li>
-            <li>• ICT & Information Security Basics</li>
-          </ul>
+          <h3 class="font-bold text-base mb-2">Python, Stats & ML</h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mb-4">Statistical testing & automation</p>
+          <div class="flex flex-wrap gap-1.5 text-[11px] font-mono">
+            <span class="px-2 py-1 rounded bg-slate-100 dark:bg-slate-800">Pandas & NumPy</span>
+            <span class="px-2 py-1 rounded bg-slate-100 dark:bg-slate-800">Statistics</span>
+            <span class="px-2 py-1 rounded bg-slate-100 dark:bg-slate-800">ML Models</span>
+            <span class="px-2 py-1 rounded bg-slate-100 dark:bg-slate-800">AI Automation</span>
+            <span class="px-2 py-1 rounded bg-slate-100 dark:bg-slate-800">Data Cleaning</span>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 4. Education, Specialization & Skill Certificates Section (At the very bottom) -->
-  <section id="education" class="py-16 border-t border-slate-200/70 dark:border-slate-800/70 bg-white/50 dark:bg-slate-900/30">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="mb-8">
-        <h2 class="text-sm font-mono uppercase tracking-wider text-brand-600 dark:text-brand-400 font-semibold mb-2">Credentials & Academic Background</h2>
-        <h3 class="text-2xl sm:text-3xl font-bold">Education, Specialization & Skill Certificates</h3>
+  <!-- SECTION 4: EDUCATION, SPECIALIZATION & SKILL CERTIFICATES (AT THE BOTTOM) -->
+  <section id="education" class="py-16 border-t border-slate-200/80 dark:border-slate-800/80">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8">
+      <div class="mb-10">
+        <p class="text-xs font-mono uppercase tracking-widest text-blue-600 dark:text-blue-400 font-semibold mb-2">03 / Verified Credentials</p>
+        <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Education, Specialization & Skill Certificates</h2>
       </div>
 
       <div class="space-y-5">
-        <!-- NSDA National Skills Certificate -->
-        <div class="p-6 sm:p-8 rounded-2xl bg-white dark:bg-slate-900 border border-emerald-500/30 dark:border-emerald-500/20 shadow-sm flex flex-col md:flex-row md:items-start justify-between gap-6">
+        <!-- NSDA Level-3 Certificate -->
+        <div class="p-6 sm:p-7 rounded-2xl bg-white dark:bg-surface border border-emerald-500/30 flex flex-col md:flex-row md:items-start justify-between gap-6">
           <div class="flex items-start gap-4">
-            <div class="w-12 h-12 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center text-xl shrink-0 mt-1">
-              <i class="fa-solid fa-certificate"></i>
+            <div class="w-12 h-12 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center text-xl shrink-0 mt-0.5">
+              <i class="fa-solid fa-award"></i>
             </div>
             <div>
-              <div class="flex flex-wrap items-center gap-2 mb-2">
-                <span class="px-2.5 py-0.5 rounded-md text-xs font-mono font-semibold bg-emerald-500/10 text-emerald-700 dark:text-emerald-400">
-                  National Skills Certificate (BNQF)
+              <div class="flex flex-wrap items-center gap-2 mb-1.5">
+                <span class="px-2.5 py-0.5 rounded-md bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 text-xs font-mono font-bold">
+                  NATIONAL SKILLS CERTIFICATE (BNQF)
                 </span>
-                <span class="text-xs font-mono text-slate-500 dark:text-slate-400">
-                  Serial: NSC-ICT-CO-L3-016260 • Reg: REG-ICT-CO-L3-017344
-                </span>
+                <span class="text-xs font-mono text-slate-500">Serial: NSC-ICT-CO-L3-016260 • Reg: REG-ICT-CO-L3-017344</span>
               </div>
-              <h4 class="text-xl font-bold">Computer Operation, Level-3 (360 Hours)</h4>
-              <p class="text-slate-600 dark:text-slate-300 font-medium mt-1">National Skills Development Authority (NSDA)</p>
-              <p class="text-sm text-slate-500 dark:text-slate-400 mt-0.5">Chief Adviser's Office, Government of the People's Republic of Bangladesh</p>
-              <div class="flex flex-wrap gap-2 mt-4 text-xs font-mono text-slate-600 dark:text-slate-400">
+              <h3 class="text-lg sm:text-xl font-bold">Computer Operation, Level-3 (360 Hours)</h3>
+              <p class="text-sm font-medium text-slate-700 dark:text-slate-300 mt-0.5">National Skills Development Authority (NSDA) — Chief Adviser's Office, Govt. of Bangladesh</p>
+              <div class="flex flex-wrap gap-1.5 mt-3 text-[11px] font-mono text-slate-600 dark:text-slate-400">
                 <span class="px-2.5 py-1 rounded bg-slate-100 dark:bg-slate-800">Spreadsheet Preparation</span>
                 <span class="px-2.5 py-1 rounded bg-slate-100 dark:bg-slate-800">Word Processing & Presentations</span>
                 <span class="px-2.5 py-1 rounded bg-slate-100 dark:bg-slate-800">Digital Resource Management</span>
-                <span class="px-2.5 py-1 rounded bg-slate-100 dark:bg-slate-800">Client Communication & ICT Ethics</span>
-              </div>
-            </div>
-          </div>
-          <div class="md:text-right shrink-0 space-y-1.5">
-            <span class="inline-block px-4 py-1.5 rounded-xl bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 font-mono text-xs font-semibold">
-              Published: 28 Sep 2025
-            </span>
-            <p class="text-xs font-mono text-slate-500 dark:text-slate-400">Valid until: 27 Sep 2030</p>
-          </div>
-        </div>
-
-        <!-- Professional Diploma Card -->
-        <div class="p-6 sm:p-8 rounded-2xl bg-white dark:bg-slate-900 border border-brand-500/30 dark:border-brand-500/20 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-6">
-          <div class="flex items-start gap-4">
-            <div class="w-12 h-12 rounded-xl bg-brand-600/10 text-brand-600 dark:text-brand-400 flex items-center justify-center text-xl shrink-0 mt-1">
-              <i class="fa-solid fa-laptop-code"></i>
-            </div>
-            <div>
-              <div class="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-md text-xs font-mono bg-brand-500/10 text-brand-600 dark:text-brand-400 mb-2">
-                6-Month Intensive Specialization (600 Working Sessions)
-              </div>
-              <h4 class="text-xl font-bold">Diploma in ICT (Data Analytics)</h4>
-              <p class="text-slate-600 dark:text-slate-300 font-medium mt-1">National Institute of Youth Development (NIYD)</p>
-              <p class="text-sm text-slate-500 dark:text-slate-400 mt-0.5">Ministry of Youth & Sports • Savar, Dhaka-1341</p>
-              <div class="flex flex-wrap gap-2 mt-4 text-xs font-mono text-slate-600 dark:text-slate-400">
-                <span class="px-2.5 py-1 rounded bg-slate-100 dark:bg-slate-800">ICT-102: Excel Analytics</span>
-                <span class="px-2.5 py-1 rounded bg-slate-100 dark:bg-slate-800">ICT-103: DBMS & MySQL</span>
-                <span class="px-2.5 py-1 rounded bg-slate-100 dark:bg-slate-800">ICT-104: Power BI</span>
-                <span class="px-2.5 py-1 rounded bg-slate-100 dark:bg-slate-800">ICT-201: Python, NumPy & Pandas</span>
-                <span class="px-2.5 py-1 rounded bg-slate-100 dark:bg-slate-800">ICT-202: Statistics</span>
-                <span class="px-2.5 py-1 rounded bg-slate-100 dark:bg-slate-800">ICT-203: ML & AI Automation</span>
+                <span class="px-2.5 py-1 rounded bg-slate-100 dark:bg-slate-800">ICT Workplace Ethics & OSH</span>
               </div>
             </div>
           </div>
           <div class="md:text-right shrink-0">
-            <span class="inline-block px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 font-mono text-xs font-semibold text-slate-700 dark:text-slate-300">
+            <span class="inline-block px-3.5 py-1.5 rounded-xl bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 font-mono text-xs font-bold">
+              Published: 28 Sep 2025
+            </span>
+            <p class="text-xs font-mono text-slate-500 mt-1.5">Valid until: 27 Sep 2030</p>
+          </div>
+        </div>
+
+        <!-- Diploma in ICT (Data Analytics) -->
+        <div class="p-6 sm:p-7 rounded-2xl bg-white dark:bg-surface border border-blue-500/30 flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <div class="flex items-start gap-4">
+            <div class="w-12 h-12 rounded-xl bg-blue-500/10 text-blue-600 dark:text-blue-400 flex items-center justify-center text-xl shrink-0 mt-0.5">
+              <i class="fa-solid fa-laptop-code"></i>
+            </div>
+            <div>
+              <span class="inline-block px-2.5 py-0.5 rounded-md bg-blue-500/10 text-blue-600 dark:text-blue-400 text-xs font-mono font-bold mb-1.5">
+                6-MONTH INTENSIVE SPECIALIZATION (600 SESSIONS)
+              </span>
+              <h3 class="text-lg sm:text-xl font-bold">Diploma in ICT (Data Analytics)</h3>
+              <p class="text-sm font-medium text-slate-700 dark:text-slate-300 mt-0.5">National Institute of Youth Development (NIYD) — Ministry of Youth & Sports, Savar, Dhaka</p>
+              <div class="flex flex-wrap gap-1.5 mt-3 text-[11px] font-mono text-slate-600 dark:text-slate-400">
+                <span class="px-2.5 py-1 rounded bg-slate-100 dark:bg-slate-800">Excel Analytics</span>
+                <span class="px-2.5 py-1 rounded bg-slate-100 dark:bg-slate-800">DBMS & MySQL</span>
+                <span class="px-2.5 py-1 rounded bg-slate-100 dark:bg-slate-800">Power BI</span>
+                <span class="px-2.5 py-1 rounded bg-slate-100 dark:bg-slate-800">Python, NumPy & Pandas</span>
+                <span class="px-2.5 py-1 rounded bg-slate-100 dark:bg-slate-800">Statistics & ML Automation</span>
+              </div>
+            </div>
+          </div>
+          <div class="md:text-right shrink-0">
+            <span class="inline-block px-3.5 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 font-mono text-xs font-bold">
               Sep 2026 – Mar 2027
             </span>
           </div>
         </div>
 
-        <!-- Academic Degrees Grid -->
+        <!-- Academic Degrees -->
         <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-          <!-- B.Sc. in Mathematics -->
-          <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col justify-between">
+          <div class="p-6 rounded-2xl bg-white dark:bg-surface border border-slate-200/80 dark:border-slate-800 flex flex-col justify-between">
             <div>
-              <div class="flex items-center justify-between gap-2 mb-3">
-                <span class="px-2.5 py-1 rounded-md text-xs font-mono font-semibold bg-emerald-500/10 text-emerald-700 dark:text-emerald-400">
-                  CGPA: 2.78
-                </span>
-                <span class="text-xs font-mono text-slate-500 dark:text-slate-400">2025 – 2029</span>
+              <div class="flex items-center justify-between mb-3">
+                <span class="px-2.5 py-1 rounded-md bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 text-xs font-mono font-bold">CGPA: 2.78</span>
+                <span class="text-xs font-mono text-slate-500">2025 – 2029</span>
               </div>
-              <h4 class="font-bold text-lg text-slate-900 dark:text-white">B.Sc. in Mathematics</h4>
-              <p class="text-sm text-slate-600 dark:text-slate-400 mt-1.5">Savar Government University College, Dhaka</p>
+              <h4 class="font-bold text-base">B.Sc. in Mathematics</h4>
+              <p class="text-xs text-slate-600 dark:text-slate-400 mt-1">Savar Government University College, Dhaka</p>
             </div>
-            <div class="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center gap-2 text-xs font-mono text-slate-500">
-              <i class="fa-solid fa-graduation-cap text-brand-600"></i>
-              <span>Undergraduate Degree</span>
-            </div>
+            <p class="text-[11px] font-mono text-slate-400 mt-4 pt-3 border-t border-slate-100 dark:border-slate-800">Quantitative & Statistical Foundation</p>
           </div>
 
-          <!-- HSC - Science -->
-          <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col justify-between">
+          <div class="p-6 rounded-2xl bg-white dark:bg-surface border border-slate-200/80 dark:border-slate-800 flex flex-col justify-between">
             <div>
-              <div class="flex items-center justify-between gap-2 mb-3">
-                <span class="px-2.5 py-1 rounded-md text-xs font-mono font-semibold bg-blue-500/10 text-blue-700 dark:text-blue-400">
-                  GPA: 3.83
-                </span>
-                <span class="text-xs font-mono text-slate-500 dark:text-slate-400">2024</span>
+              <div class="flex items-center justify-between mb-3">
+                <span class="px-2.5 py-1 rounded-md bg-blue-500/10 text-blue-700 dark:text-blue-400 text-xs font-mono font-bold">GPA: 3.83</span>
+                <span class="text-xs font-mono text-slate-500">2024</span>
               </div>
-              <h4 class="font-bold text-lg text-slate-900 dark:text-white">HSC — Science</h4>
-              <p class="text-sm text-slate-600 dark:text-slate-400 mt-1.5">Singair Government College, Manikganj, Dhaka</p>
+              <h4 class="font-bold text-base">HSC — Science</h4>
+              <p class="text-xs text-slate-600 dark:text-slate-400 mt-1">Singair Government College, Manikganj, Dhaka</p>
             </div>
-            <div class="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center gap-2 text-xs font-mono text-slate-500">
-              <i class="fa-solid fa-building-columns text-brand-600"></i>
-              <span>Higher Secondary Certificate</span>
-            </div>
+            <p class="text-[11px] font-mono text-slate-400 mt-4 pt-3 border-t border-slate-100 dark:border-slate-800">Higher Secondary Certificate</p>
           </div>
 
-          <!-- SSC - Science -->
-          <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col justify-between">
+          <div class="p-6 rounded-2xl bg-white dark:bg-surface border border-slate-200/80 dark:border-slate-800 flex flex-col justify-between">
             <div>
-              <div class="flex items-center justify-between gap-2 mb-3">
-                <span class="px-2.5 py-1 rounded-md text-xs font-mono font-semibold bg-blue-500/10 text-blue-700 dark:text-blue-400">
-                  GPA: 4.06
-                </span>
-                <span class="text-xs font-mono text-slate-500 dark:text-slate-400">2022</span>
+              <div class="flex items-center justify-between mb-3">
+                <span class="px-2.5 py-1 rounded-md bg-blue-500/10 text-blue-700 dark:text-blue-400 text-xs font-mono font-bold">GPA: 4.06</span>
+                <span class="text-xs font-mono text-slate-500">2022</span>
               </div>
-              <h4 class="font-bold text-lg text-slate-900 dark:text-white">SSC — Science</h4>
-              <p class="text-sm text-slate-600 dark:text-slate-400 mt-1.5">Majir Uddin High School, Singair, Manikganj</p>
+              <h4 class="font-bold text-base">SSC — Science</h4>
+              <p class="text-xs text-slate-600 dark:text-slate-400 mt-1">Majir Uddin High School, Singair, Manikganj</p>
             </div>
-            <div class="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center gap-2 text-xs font-mono text-slate-500">
-              <i class="fa-solid fa-school text-brand-600"></i>
-              <span>Secondary School Certificate</span>
-            </div>
+            <p class="text-[11px] font-mono text-slate-400 mt-4 pt-3 border-t border-slate-100 dark:border-slate-800">Secondary School Certificate</p>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Contact Section -->
-  <section id="contact" class="py-16 border-t border-slate-200/70 dark:border-slate-800/70">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-      <h2 class="text-sm font-mono uppercase tracking-wider text-brand-600 dark:text-brand-400 font-semibold mb-2">Get In Touch</h2>
-      <h3 class="text-3xl font-bold mb-4">Looking for a Data Analyst?</h3>
-      <p class="text-slate-600 dark:text-slate-400 mb-10 max-w-xl mx-auto">
-        Whether you have an open role, a freelance analytics project, or want to discuss a dataset, reach out directly via WhatsApp, Gmail, LinkedIn, or GitHub.
-      </p>
-
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-left">
-        <!-- Gmail Card -->
-        <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-rose-500/60 transition flex items-center justify-between gap-3">
-          <a href="mailto:rahathossain0409@gmail.com" class="flex items-center gap-3 min-w-0">
-            <div class="w-10 h-10 rounded-lg bg-rose-500/10 text-rose-600 dark:text-rose-400 flex items-center justify-center shrink-0">
-              <i class="fa-solid fa-envelope"></i>
-            </div>
-            <div class="min-w-0">
-              <div class="text-xs text-slate-500">Gmail</div>
-              <div class="text-xs font-medium truncate">rahathossain0409@gmail.com</div>
-            </div>
+  <!-- CONTACT & FOOTER -->
+  <footer id="contact" class="py-16 border-t border-slate-200/80 dark:border-slate-800/80 bg-white dark:bg-surface">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-10 border-b border-slate-200/80 dark:border-slate-800">
+        <div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Ready to turn data into decisions?</h2>
+          <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">Connect directly for full-time Data Analyst roles, consulting, or BI dashboard projects.</p>
+        </div>
+        <div class="flex flex-wrap gap-3">
+          <a href="https://wa.me/8801788438647" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold transition">
+            <i class="fa-brands fa-whatsapp text-base"></i> WhatsApp Me
           </a>
-          <button onclick="copyEmail()" title="Copy Email" class="p-2 rounded-lg text-slate-400 hover:text-brand-600 hover:bg-slate-100 dark:hover:bg-slate-800 transition shrink-0">
+          <button onclick="copyEmail()" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-sm font-semibold transition">
             <i id="copy-icon" class="fa-regular fa-copy"></i>
+            <span id="copy-text">rahathossain0409@gmail.com</span>
           </button>
         </div>
-
-        <!-- WhatsApp Card -->
-        <a href="https://wa.me/8801788438647" target="_blank" rel="noopener noreferrer" class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-emerald-500 transition flex items-center gap-3">
-          <div class="w-10 h-10 rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
-            <i class="fa-brands fa-whatsapp text-lg"></i>
-          </div>
-          <div class="min-w-0">
-            <div class="text-xs text-slate-500">WhatsApp</div>
-            <div class="text-xs font-medium truncate">+880 1788-438647</div>
-          </div>
-        </a>
-
-        <!-- LinkedIn Card -->
-        <a href="https://www.linkedin.com/in/rahat04/" target="_blank" rel="noopener noreferrer" class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-[#0A66C2] transition flex items-center gap-3">
-          <div class="w-10 h-10 rounded-lg bg-[#0A66C2]/10 text-[#0A66C2] flex items-center justify-center shrink-0">
-            <i class="fa-brands fa-linkedin-in"></i>
-          </div>
-          <div class="min-w-0">
-            <div class="text-xs text-slate-500">LinkedIn</div>
-            <div class="text-xs font-medium truncate">linkedin.com/in/rahat04</div>
-          </div>
-        </a>
-
-        <!-- GitHub Card -->
-        <a href="https://github.com/rahathossain04" target="_blank" rel="noopener noreferrer" class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-slate-500 transition flex items-center gap-3">
-          <div class="w-10 h-10 rounded-lg bg-slate-500/10 text-slate-700 dark:text-slate-300 flex items-center justify-center shrink-0">
-            <i class="fa-brands fa-github text-lg"></i>
-          </div>
-          <div class="min-w-0">
-            <div class="text-xs text-slate-500">GitHub</div>
-            <div class="text-xs font-medium truncate">github.com/rahathossain04</div>
-          </div>
-        </a>
       </div>
-    </div>
-  </section>
 
-  <!-- Footer -->
-  <footer class="py-8 border-t border-slate-200 dark:border-slate-800 text-center text-sm text-slate-500">
-    <div class="max-w-6xl mx-auto px-4 flex flex-col sm:flex-row justify-between items-center gap-4">
-      <p>© 2026 Rahat Hossain. All rights reserved.</p>
-      <div class="flex gap-5 text-base">
-        <a href="https://www.linkedin.com/in/rahat04/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="hover:text-[#0A66C2] transition"><i class="fa-brands fa-linkedin"></i></a>
-        <a href="https://github.com/rahathossain04" target="_blank" rel="noopener noreferrer" aria-label="GitHub" class="hover:text-brand-600 transition"><i class="fa-brands fa-github"></i></a>
-        <a href="https://wa.me/8801788438647" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" class="hover:text-emerald-500 transition"><i class="fa-brands fa-whatsapp"></i></a>
-        <a href="mailto:rahathossain0409@gmail.com" aria-label="Gmail" class="hover:text-rose-500 transition"><i class="fa-solid fa-envelope"></i></a>
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+        <p>© 2026 Rahat Hossain. Built for International Data Analytics Standards.</p>
+        <div class="flex items-center gap-6 font-mono">
+          <a href="https://www.linkedin.com/in/rahat04/" target="_blank" rel="noopener noreferrer" class="hover:text-[#0A66C2] transition">LinkedIn</a>
+          <a href="https://github.com/rahathossain04" target="_blank" rel="noopener noreferrer" class="hover:text-slate-900 dark:hover:text-white transition">GitHub</a>
+          <a href="mailto:rahathossain0409@gmail.com" class="hover:text-rose-500 transition">Gmail</a>
+          <a href="https://wa.me/8801788438647" target="_blank" rel="noopener noreferrer" class="hover:text-emerald-500 transition">+880 1788-438647</a>
+        </div>
       </div>
     </div>
   </footer>
 
-  <!-- Case Study Modal -->
-  <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/70 backdrop-blur-sm p-4">
-    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-2xl w-full p-6 sm:p-8 shadow-2xl relative max-h-[90vh] overflow-y-auto">
-      <button id="close-modal" class="absolute top-5 right-5 w-9 h-9 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-rose-500 hover:text-white flex items-center justify-center transition">
+  <!-- INTERACTIVE CASE STUDY MODAL (WITH CODE PREVIEW) -->
+  <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/75 backdrop-blur-sm p-4">
+    <div class="bg-white dark:bg-surface border border-slate-200 dark:border-slate-800 rounded-3xl max-w-2xl w-full p-6 sm:p-8 shadow-2xl relative max-h-[90vh] overflow-y-auto">
+      <button id="close-modal" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-rose-500 hover:text-white flex items-center justify-center transition">
         <i class="fa-solid fa-xmark"></i>
       </button>
       <div id="modal-content"></div>
@@ -523,147 +433,155 @@
   </div>
 
   <script>
-    // 1. Project Data
     const projectsData = [
       {
         id: 1,
-        title: "End-to-End E-Commerce Sales & KPI Dashboard",
+        title: "End-to-End E-Commerce Revenue & KPI Intelligence",
         category: "bi",
         tags: ["Power BI", "DAX", "Star Schema", "Power Query"],
         metric: "8+ Actionable Growth Insights",
-        problem: "Management needed a unified, automated dashboard to track revenue, profit margins, YoY/MoM growth, and regional product performance from raw sales exports.",
-        approach: "Cleaned and merged multi-source CSV/Excel files in Power Query, modeled a Star Schema with a dedicated Date table, and built advanced DAX measures (CALCULATE, SAMEPERIODLASTYEAR, Field Parameters).",
-        impact: "Delivered an interactive Power BI report with drill-through pages and What-If parameters, eliminating manual weekly Excel reporting.",
-        githubUrl: "https://github.com/rahathossain04",
-        liveUrl: "https://github.com/rahathossain04"
+        problem: "Executive leadership lacked visibility into real-time gross margin, YoY/MoM growth, and regional SKU profitability due to fragmented CSV exports.",
+        approach: "Engineered automated Power Query ETL pipelines, modeled a Star Schema with a dedicated Calendar dimension, and authored dynamic DAX time-intelligence measures.",
+        impact: "Replaced 6 hours of weekly manual spreadsheet consolidation with an automated, drill-through Power BI executive report.",
+        codeLabel: "DAX Time-Intelligence Measure",
+        codeSnippet: `YoY Revenue Growth % = 
+VAR CurrentRev = SUM(FactSales[Revenue])
+VAR PrevYearRev = CALCULATE(SUM(FactSales[Revenue]), SAMEPERIODLASTYEAR(DimDate[Date]))
+RETURN DIVIDE(CurrentRev - PrevYearRev, PrevYearRev, 0)`,
+        githubUrl: "https://github.com/rahathossain04"
       },
       {
         id: 2,
-        title: "Relational Retail Analytics with MySQL & Power BI",
+        title: "Relational Retail Cohort & Retention Analytics",
         category: "sql",
         tags: ["MySQL", "Window Functions", "CTEs", "Power BI"],
-        metric: "Top 10% Customer Cohort Identified",
-        problem: "A retail company wanted to analyze customer purchase frequency, running revenue totals, and product return rates across normalized relational tables.",
-        approach: "Wrote complex MySQL analytical queries combining INNER/LEFT JOINs, CASE categorization, multi-level CTEs, and Window Functions (ROW_NUMBER, RANK, LAG, Moving Averages), then connected SQL Views directly to Power BI.",
-        impact: "Identified seasonal drop-offs and top-performing product categories, enabling targeted retention campaigns.",
-        githubUrl: "https://github.com/rahathossain04",
-        liveUrl: "https://github.com/rahathossain04"
+        metric: "Top 10% High-LTV Cohort Identified",
+        problem: "A multi-branch retailer needed to isolate high-value repeat customers, rolling 30-day revenue trends, and category return anomalies across normalized tables.",
+        approach: "Wrote modular MySQL queries utilizing multi-level CTEs, INNER/LEFT JOINs, and Window Functions (DENSE_RANK, LAG, moving averages) exposed via SQL Views to Power BI.",
+        impact: "Pinpointed seasonal churn drop-offs and top 10% revenue-generating customer cohorts for targeted retention campaigns.",
+        codeLabel: "MySQL Window Function Query",
+        codeSnippet: `WITH CustomerSpend AS (
+  SELECT customer_id, SUM(order_amount) AS total_spent,
+         DENSE_RANK() OVER (ORDER BY SUM(order_amount) DESC) AS spend_rank
+  FROM orders WHERE status = 'Completed'
+  GROUP BY customer_id
+)
+SELECT * FROM CustomerSpend WHERE spend_rank <= 10;`,
+        githubUrl: "https://github.com/rahathossain04"
       },
       {
         id: 3,
-        title: "Customer Churn & Exploratory Analysis in Python",
+        title: "Subscription Churn Prediction & Statistical EDA",
         category: "python",
-        tags: ["Python", "Pandas", "NumPy", "Statistics & ML"],
-        metric: "84% Churn Classification Accuracy",
-        problem: "High subscription churn was hurting recurring revenue, and leadership needed statistical proof of key churn drivers and a predictive risk score.",
-        approach: "Performed data wrangling and statistical hypothesis testing using NumPy and Pandas, engineered behavioral features, and trained a classification model to flag high-risk accounts.",
-        impact: "Isolated month-to-month contracts and low early engagement as primary churn triggers, providing an automated risk-scoring pipeline.",
-        githubUrl: "https://github.com/rahathossain04",
-        liveUrl: "https://github.com/rahathossain04"
+        tags: ["Python", "Pandas", "NumPy", "Scikit-Learn"],
+        metric: "84% Classification Accuracy",
+        problem: "Rising monthly subscription cancellations required statistical validation of root churn drivers and a proactive risk-scoring workflow.",
+        approach: "Conducted hypothesis testing and feature engineering in Python (NumPy, Pandas), followed by supervised classification modeling to flag at-risk accounts.",
+        impact: "Demonstrated that month-to-month billing and low first-30-day engagement drove 68% of churn, enabling early intervention.",
+        codeLabel: "Python Pandas Feature Pipeline",
+        codeSnippet: `df['tenure_group'] = pd.cut(df['tenure_months'], bins=[0, 6, 12, 60], labels=['New', 'Mid', 'Loyal'])
+churn_summary = df.groupby('tenure_group', observed=False)['churned'].agg(['count', 'mean'])`,
+        githubUrl: "https://github.com/rahathossain04"
       },
       {
         id: 4,
-        title: "Automated Sales & Variance Tracker in Excel",
+        title: "Automated Regional Sales & Variance Tracker",
         category: "bi",
         tags: ["Excel", "Power Query", "XLOOKUP", "PivotTables"],
-        metric: "Automated Monthly Refresh",
-        problem: "Regional branch managers struggled with messy, duplicate-filled spreadsheets when comparing monthly target vs. actual sales performance.",
-        approach: "Built a refreshable Power Query workflow to standardize raw data, combined XLOOKUP and INDEX/MATCH for master table lookups, and designed an interactive PivotChart dashboard with Slicers and Timelines.",
-        impact: "Reduced data preparation time by 75% and standardized KPI reporting across all regional branches.",
-        githubUrl: "https://github.com/rahathossain04",
-        liveUrl: "https://github.com/rahathossain04"
+        metric: "-75% Reporting Turnaround",
+        problem: "Regional managers struggled with duplicate records and inconsistent schemas when tracking monthly Target vs. Actual KPIs.",
+        approach: "Built a one-click refreshable Power Query transformation workflow paired with XLOOKUP master mapping and interactive Slicer-driven PivotCharts.",
+        impact: "Cut monthly reporting preparation time by 75% and eliminated formula reference errors across regional branches.",
+        codeLabel: "Dynamic Variance Formula",
+        codeSnippet: `=IFERROR((XLOOKUP(A2, Actuals[BranchID], Actuals[Sales], 0) - TargetSales) / TargetSales, 0)`,
+        githubUrl: "https://github.com/rahathossain04"
       }
     ];
 
-    // 2. Render Projects
     const projectsGrid = document.getElementById('projects-grid');
 
     function renderProjects(filter = 'all') {
-      const filtered = filter === 'all' 
-        ? projectsData 
-        : projectsData.filter(p => p.category === filter);
-
-      projectsGrid.innerHTML = filtered.map(project => `
-        <article class="flex flex-col justify-between p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-brand-500/60 transition shadow-sm group">
+      const filtered = filter === 'all' ? projectsData : projectsData.filter(p => p.category === filter);
+      projectsGrid.innerHTML = filtered.map(p => `
+        <article class="bento-card p-6 rounded-2xl bg-white dark:bg-surface border border-slate-200/90 dark:border-slate-800 flex flex-col justify-between group">
           <div>
             <div class="flex items-center justify-between gap-2 mb-4">
-              <span class="px-2.5 py-1 rounded-md text-xs font-mono font-semibold bg-emerald-500/10 text-emerald-700 dark:text-emerald-400">
-                ${project.metric}
+              <span class="px-3 py-1 rounded-full text-xs font-mono font-bold bg-blue-600/10 text-blue-600 dark:text-blue-400">
+                ${p.metric}
               </span>
-              <div class="flex gap-2 text-slate-400">
-                <a href="${project.githubUrl}" target="_blank" rel="noopener noreferrer" title="GitHub Repository" class="hover:text-brand-600 transition"><i class="fa-brands fa-github text-lg"></i></a>
-                <a href="${project.liveUrl}" target="_blank" rel="noopener noreferrer" title="View Project" class="hover:text-brand-600 transition"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
-              </div>
+              <a href="${p.githubUrl}" target="_blank" rel="noopener noreferrer" title="View Repository" class="text-slate-400 hover:text-slate-900 dark:hover:text-white transition">
+                <i class="fa-brands fa-github text-lg"></i>
+              </a>
             </div>
-
-            <h4 class="font-bold text-lg mb-2 group-hover:text-brand-600 dark:group-hover:text-brand-400 transition">
-              ${project.title}
-            </h4>
-            <p class="text-sm text-slate-600 dark:text-slate-400 line-clamp-3 mb-4">
-              ${project.problem}
+            <h3 class="text-lg font-bold text-slate-950 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition mb-2">
+              ${p.title}
+            </h3>
+            <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-4">
+              ${p.problem}
             </p>
           </div>
 
           <div>
             <div class="flex flex-wrap gap-1.5 mb-5">
-              ${project.tags.map(tag => `<span class="px-2.5 py-1 rounded bg-slate-100 dark:bg-slate-800 text-xs font-mono text-slate-700 dark:text-slate-300">${tag}</span>`).join('')}
+              ${p.tags.map(t => `<span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-xs font-mono text-slate-700 dark:text-slate-300">${t}</span>`).join('')}
             </div>
-
-            <button onclick="openModal(${project.id})" class="w-full py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-brand-600 hover:text-white hover:border-brand-600 text-sm font-medium transition">
-              Read Case Study
+            <button onclick="openModal(${p.id})" class="w-full py-2.5 rounded-xl bg-slate-900 dark:bg-slate-800 hover:bg-blue-600 dark:hover:bg-blue-600 text-white text-xs font-semibold tracking-wide transition flex items-center justify-center gap-2">
+              <span>Inspect Case Study & Code</span>
+              <i class="fa-solid fa-arrow-right text-[10px]"></i>
             </button>
           </div>
         </article>
       `).join('');
     }
 
-    // 3. Filter Logic
     document.querySelectorAll('.filter-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         document.querySelectorAll('.filter-btn').forEach(b => {
-          b.classList.remove('bg-brand-600', 'text-white');
-          b.classList.add('bg-white', 'dark:bg-slate-900', 'border', 'border-slate-200', 'dark:border-slate-800');
+          b.classList.remove('bg-slate-900', 'dark:bg-white', 'text-white', 'dark:text-slate-900');
+          b.classList.add('bg-white', 'dark:bg-surface', 'border', 'border-slate-200', 'dark:border-slate-800');
         });
-        btn.classList.add('bg-brand-600', 'text-white');
-        btn.classList.remove('bg-white', 'dark:bg-slate-900', 'border', 'border-slate-200', 'dark:border-slate-800');
+        btn.classList.add('bg-slate-900', 'dark:bg-white', 'text-white', 'dark:text-slate-900');
+        btn.classList.remove('bg-white', 'dark:bg-surface', 'border', 'border-slate-200', 'dark:border-slate-800');
         renderProjects(btn.dataset.filter);
       });
     });
 
-    // 4. Case Study Modal Logic
     const modal = document.getElementById('project-modal');
     const modalContent = document.getElementById('modal-content');
 
     window.openModal = function(id) {
       const p = projectsData.find(item => item.id === id);
       if (!p) return;
-
       modalContent.innerHTML = `
-        <span class="px-3 py-1 rounded-full text-xs font-mono bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 font-semibold">${p.metric}</span>
-        <h3 class="text-2xl font-bold mt-3 mb-4">${p.title}</h3>
-        <div class="flex flex-wrap gap-2 mb-6">
-          ${p.tags.map(t => `<span class="px-2.5 py-1 rounded bg-slate-100 dark:bg-slate-800 text-xs font-mono">${t}</span>`).join('')}
+        <span class="px-3 py-1 rounded-full text-xs font-mono font-bold bg-blue-600/10 text-blue-600 dark:text-blue-400">${p.metric}</span>
+        <h3 class="text-xl sm:text-2xl font-extrabold mt-3 mb-3">${p.title}</h3>
+        <div class="flex flex-wrap gap-1.5 mb-5">
+          ${p.tags.map(t => `<span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-xs font-mono">${t}</span>`).join('')}
         </div>
         <div class="space-y-4 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
           <div>
-            <h4 class="font-bold text-slate-900 dark:text-white uppercase text-xs tracking-wider font-mono mb-1">1. Business Problem</h4>
+            <h4 class="font-mono text-xs font-bold uppercase tracking-wider text-slate-900 dark:text-white mb-1">1. Business Context & Problem</h4>
             <p>${p.problem}</p>
           </div>
           <div>
-            <h4 class="font-bold text-slate-900 dark:text-white uppercase text-xs tracking-wider font-mono mb-1">2. Analytical Approach</h4>
+            <h4 class="font-mono text-xs font-bold uppercase tracking-wider text-slate-900 dark:text-white mb-1">2. Analytical Architecture</h4>
             <p>${p.approach}</p>
           </div>
-          <div>
-            <h4 class="font-bold text-slate-900 dark:text-white uppercase text-xs tracking-wider font-mono mb-1">3. Key Results & Impact</h4>
-            <p>${p.impact}</p>
+          <div class="p-4 rounded-xl bg-slate-950 text-slate-100 font-mono text-xs overflow-x-auto">
+            <div class="text-slate-400 text-[11px] mb-2">// ${p.codeLabel}</div>
+            <pre><code>${p.codeSnippet}</code></pre>
+          </div>
+          <div class="p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/20">
+            <h4 class="font-mono text-xs font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400 mb-1">3. Quantified Outcome</h4>
+            <p class="text-slate-800 dark:text-slate-200">${p.impact}</p>
           </div>
         </div>
-        <div class="flex gap-3 mt-8 pt-5 border-t border-slate-200 dark:border-slate-800">
-          <a href="${p.githubUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-sm font-medium">
-            <i class="fa-brands fa-github"></i> View on GitHub
+        <div class="flex flex-wrap gap-3 mt-6 pt-5 border-t border-slate-200 dark:border-slate-800">
+          <a href="${p.githubUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-xs font-bold">
+            <i class="fa-brands fa-github"></i> View GitHub Repository
           </a>
-          <a href="https://wa.me/8801788438647" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 text-sm font-medium">
-            <i class="fa-brands fa-whatsapp text-emerald-500"></i> Ask About This Project
+          <a href="https://wa.me/8801788438647" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-600 text-white text-xs font-bold">
+            <i class="fa-brands fa-whatsapp"></i> Discuss Project
           </a>
         </div>
       `;
@@ -683,21 +601,20 @@
       }
     });
 
-    // 5. Copy Email Helper
     window.copyEmail = function() {
       navigator.clipboard.writeText('rahathossain0409@gmail.com');
       const icon = document.getElementById('copy-icon');
+      const text = document.getElementById('copy-text');
       icon.classList.replace('fa-regular', 'fa-solid');
       icon.classList.replace('fa-copy', 'fa-check');
-      icon.classList.add('text-emerald-500');
+      text.textContent = 'Copied to clipboard!';
       setTimeout(() => {
         icon.classList.replace('fa-solid', 'fa-regular');
         icon.classList.replace('fa-check', 'fa-copy');
-        icon.classList.remove('text-emerald-500');
+        text.textContent = 'rahathossain0409@gmail.com';
       }, 2000);
     };
 
-    // 6. Dark / Light Mode Toggle
     const themeToggle = document.getElementById('theme-toggle');
     const themeIcon = document.getElementById('theme-icon');
     const htmlEl = document.documentElement;
@@ -715,7 +632,6 @@
       themeIcon.classList.toggle('fa-sun', isDark);
     });
 
-    // Initial render
     renderProjects();
   </script>
 </body>
