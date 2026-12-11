@@ -204,7 +204,6 @@
           </div>
         </div>
 
-        <!-- Duplicate for seamless loop -->
         <div class="w-72 sm:w-80 rounded-2xl bg-white border border-slate-200/90 p-4 shadow-xs shrink-0">
           <div class="flex items-center justify-between text-xs font-mono text-slate-400 mb-3">
             <span>POWER BI • HR ANALYTICS</span>
@@ -222,7 +221,7 @@
     </div>
   </section>
 
-  <!-- SECTION 2: POWER BI SHOWCASE (YOUR NEW HR WORKFORCE ANALYTICS DASHBOARD!) -->
+  <!-- SECTION 2: POWER BI SHOWCASE -->
   <section id="powerbi-hr" class="py-16 border-t border-slate-200/80">
     <div class="max-w-6xl mx-auto px-5 sm:px-8">
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
@@ -246,7 +245,6 @@
 
       <!-- Interactive Power BI Report Viewer -->
       <div class="rounded-3xl bg-white border border-slate-200/90 shadow-lg overflow-hidden">
-        <!-- Power BI Top Navigation Tabs (Home / Details / Action) -->
         <div class="bg-[#1E1E2E] text-white px-5 py-3.5 flex flex-wrap items-center justify-between gap-3">
           <div class="flex items-center gap-2.5">
             <span class="w-8 h-8 rounded-lg bg-amber-400 text-slate-950 flex items-center justify-center font-bold text-sm">
@@ -271,10 +269,7 @@
           </div>
         </div>
 
-        <!-- Power BI Dynamic Page Content -->
-        <div id="pbi-viewer-body" class="p-5 sm:p-7 bg-[#F4F5FA]">
-          <!-- Injected dynamically via JS -->
-        </div>
+        <div id="pbi-viewer-body" class="p-5 sm:p-7 bg-[#F4F5FA]"></div>
       </div>
     </div>
   </section>
@@ -301,7 +296,6 @@
         </div>
       </div>
 
-      <!-- Interactive Excel Dashboard -->
       <div class="rounded-3xl bg-[#0F2C38] text-white p-5 sm:p-7 shadow-xl border border-slate-800">
         <div class="flex flex-wrap items-center justify-between gap-4 pb-5 mb-6 border-b border-white/10">
           <div class="flex items-center gap-3">
@@ -729,13 +723,13 @@
   </div>
 
   <script>
-    // 1. Power BI 3-Page HR Workforce Analytics Data (Exact data from Rahat's .pbix & 3 screenshots!)
+    // 1. Power BI 3-Page HR Workforce Analytics Data (Matched with Rahat's exact GitHub image filenames!)
     const pbiPages = {
       home: {
         badge: "PAGE 1 OF 3 • EXECUTIVE OVERVIEW",
         title: "HR Workforce Analytics Dashboard — Home View",
         subtitle: "Employee Insights | Workforce Performance | HR Intelligence",
-        screenshot: "hr-home.png",
+        screenshot: "Power Bi project1.jpg",
         kpis: [
           { label: "Total Employees", val: "558 / 1,470", sub: "Filtered / Full Dataset" },
           { label: "Male Workforce", val: "62% (346)", sub: "Gender distribution" },
@@ -754,7 +748,7 @@
         badge: "PAGE 2 OF 3 • DEPARTMENT & JOB ROLE BREAKDOWN",
         title: "HR Workforce Analytics — Details View",
         subtitle: "Job Satisfaction, Overtime & Role-Level Promotion vs. Retrenchment Matrix",
-        screenshot: "hr-details.png",
+        screenshot: "Power Bi Project.jpg",
         kpis: [
           { label: "Total Employees", val: "1,470", sub: "100% Workforce" },
           { label: "Active Employees", val: "1,353", sub: "92.0% Retention" },
@@ -773,7 +767,7 @@
         badge: "PAGE 3 OF 3 • EMPLOYEE-LEVEL ACTION LIST",
         title: "HR Workforce Analytics — Action View",
         subtitle: "Named Employee Lists for Immediate Retrenchment & Promotion Execution",
-        screenshot: "hr-action.png",
+        screenshot: "Power BI project2.jpg",
         kpis: [
           { label: "Active Worker Rate", val: "92.0%", sub: "1,353 of 1,470" },
           { label: "Male / Female Split", val: "60% / 40%", sub: "882 Male • 588 Female" },
@@ -813,12 +807,7 @@
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
           <div class="lg:col-span-7 bg-white rounded-2xl p-3 border border-slate-200 shadow-xs">
-            <img src="${p.screenshot}" alt="${p.title}" class="w-full h-auto rounded-xl object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
-            <div class="hidden h-64 rounded-xl bg-gradient-to-br from-indigo-50 to-purple-100 flex-col items-center justify-center text-center p-6">
-              <i class="fa-solid fa-chart-pie text-4xl text-indigo-600 mb-3"></i>
-              <p class="font-bold text-ink">${p.title}</p>
-              <p class="text-xs text-slate-500 mt-1">Upload <code>${p.screenshot}</code> to your GitHub folder to display the live report screenshot here.</p>
-            </div>
+            <img src="${encodeURI(p.screenshot)}" alt="${p.title}" class="w-full h-auto rounded-xl object-cover" />
           </div>
 
           <div class="lg:col-span-5 space-y-4">
@@ -962,7 +951,7 @@
       renderSlicers();
     }
 
-    // 3. Featured Projects Grid (Power BI HR + Excel Sales + MySQL + Python)
+    // 3. Featured Projects Grid (Matched with Rahat's exact GitHub filenames!)
     const projectsData = [
       {
         id: 10,
@@ -970,7 +959,7 @@
         categoryTags: ["Power BI", "DAX", "3-Page Navigation"],
         visualBg: "from-indigo-600 via-purple-700 to-slate-900 text-white",
         metric: "1,470 Employees Modeled",
-        imagePreview: "hr-home.png",
+        imagePreview: "Power Bi project1.jpg",
         problem: "HR leadership needed a multi-page interactive intelligence report to track total headcount (1,470), active retention (92.0%), promotion eligibility (72), and retrenchment candidates (117) across departments and job roles.",
         approach: "Designed a 3-page Power BI report (Home, Details, Action) featuring custom page navigation buttons, education & department slicers, job satisfaction & overtime visuals, and named employee action tables.",
         impact: "Enabled HR managers to drill down from high-level gender and job-level distributions directly to named employee action lists for promotions and retrenchment.",
@@ -986,7 +975,7 @@
         categoryTags: ["Excel", "Power Query", "PivotCharts & Slicers"],
         visualBg: "from-[#0F2C38] via-[#163e4f] to-emerald-950 text-white",
         metric: "1384.50M Gross Sales",
-        imagePreview: "sales-dashboard.png",
+        imagePreview: "sales-dashboard.png.jpg",
         problem: "Leadership needed a unified, interactive Excel executive dashboard to analyze 362 orders across 10 divisions, 4 product categories, 3 sales channels (Online, Store, Partner), and customer segments.",
         approach: "Modeled relational sheets (Sales, Orders, Products, Customers, Sales_Target), created PivotTables & PivotCharts, and linked interactive Customer & Product Category Slicers across 6 dynamic KPI cards.",
         impact: "Delivered instant one-click filtering across divisions, channels, and customer segments—highlighting Displays (564.25M) and Dhaka (298.46M) as primary revenue drivers.",
@@ -1069,7 +1058,7 @@
         </div>
         ${p.imagePreview ? `
           <div class="mb-5 rounded-2xl overflow-hidden border border-slate-200">
-            <img src="${p.imagePreview}" alt="${p.title}" class="w-full h-auto object-cover" onerror="this.parentElement.style.display='none'" />
+            <img src="${encodeURI(p.imagePreview)}" alt="${p.title}" class="w-full h-auto object-cover" />
           </div>
         ` : ''}
         <div class="space-y-4 text-sm text-slate-600 leading-relaxed">
@@ -1092,7 +1081,7 @@
         </div>
         <div class="flex flex-wrap gap-3 mt-6 pt-5 border-t border-slate-100">
           ${p.downloadUrl ? `
-            <a href="${p.downloadUrl}" download class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-amber-500 text-slate-950 text-xs font-extrabold">
+            <a href="${encodeURI(p.downloadUrl)}" download class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-amber-500 text-slate-950 text-xs font-extrabold">
               <i class="fa-solid fa-download"></i> ${p.downloadLabel}
             </a>
           ` : ''}
